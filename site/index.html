@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penny Radar · Home Depot penny items &amp; clearance deals near you</title>
+<meta name="description" content="Find Home Depot penny items and clearance deals near you. A live penny list, finds from shoppers at your store, deal meters, and tips for spotting $0.01 items.">
+<meta property="og:title" content="Penny Radar">
+<meta property="og:description" content="Home Depot penny items and clearance deals near you, shared by shoppers.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f96302">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23f96302'/%3E%3Ctext x='50' y='66' font-size='44' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'%3E1%C2%A2%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#f96302; --ink:#1d1b18; --paper:#faf7f2; --card:#fff; --line:#e6e0d6; --muted:#6f685e;
+    --tag:#fff1e6;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --ink:#f3efe8; --paper:#151311; --card:#1f1c19; --line:#34302b; --muted:#a39b8f; --tag:#3a2413; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Archivo,system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+  header{background:var(--orange);color:#fff;padding:28px 20px 22px}
+  .wrap{max-width:1150px;margin:0 auto}
+  h1{margin:0;font-weight:900;font-size:clamp(28px,5vw,46px);letter-spacing:-.02em;line-height:1}
+  h1 span{font-family:'JetBrains Mono',monospace;background:#fff;color:var(--orange);padding:0 .25em;border-radius:6px;margin-right:.2em}
+  header p{margin:10px 0 0;opacity:.95;font-size:15px}
+  .controls{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 20px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  input,select{font:inherit;font-size:15px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+  input{flex:1 1 260px;min-width:0}
+  input:focus,select:focus{outline:none;border-color:var(--orange)}
+  .count{font-size:14px;color:var(--muted);margin-left:auto}
+  main{padding:18px 20px 40px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+  .top{display:flex;gap:12px;align-items:flex-start}
+  .icon{flex:0 0 48px;height:48px;border-radius:12px;background:var(--tag);display:grid;place-items:center;font-size:24px}
+  .name{font-weight:700;font-size:15px;line-height:1.3}
+  .brand{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;font-size:12.5px}
+  .pill{background:var(--tag);color:var(--ink);padding:3px 8px;border-radius:999px}
+  .pill.hot{background:var(--orange);color:#fff;font-weight:700}
+  .sku{font-family:'JetBrains Mono',monospace;font-size:14px;display:flex;align-items:center;gap:8px;justify-content:space-between;border-top:1px dashed var(--line);padding-top:10px}
+  .sku button{font:inherit;font-family:Archivo,sans-serif;font-size:12px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:5px 9px;cursor:pointer}
+  .sku button:hover{border-color:var(--orange);color:var(--orange)}
+  .states{font-size:12.5px;color:var(--muted)}
+  .links{display:flex;gap:12px;font-size:13px}
+  .links a{color:var(--orange);font-weight:700;text-decoration:none}
+  .links a:hover{text-decoration:underline}
+  .price{font-family:'JetBrains Mono',monospace;color:var(--orange);font-weight:500;margin-left:auto;font-size:15px}
+  .note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:10px;padding:14px 16px;font-size:14px;line-height:1.5;margin-bottom:18px}
+  .note b{color:var(--orange)}
+  .empty{text-align:center;color:var(--muted);padding:40px}
+  footer{font-size:13px;color:var(--muted);text-align:center;padding:0 20px 30px}
+  footer a{color:var(--orange)}
+  .fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:20;background:var(--orange);color:#fff;border:0;border-radius:999px;padding:16px 22px;font:inherit;font-weight:900;font-size:17px;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer}
+  .fab:active{transform:scale(.97)}
+  .sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:none;align-items:flex-end;justify-content:center}
+  .sheet-bg.open{display:flex}
+  .sheet{background:var(--paper);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom,0px))}
+  @media (min-width:700px){.sheet-bg{align-items:center}.sheet{border-radius:20px}}
+  .sheet h2{margin:0 0 4px;font-size:22px;font-weight:900}
+  .sheet .sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+  .x{float:right;border:0;background:transparent;color:var(--ink);font-size:26px;line-height:1;cursor:pointer}
+  .bigbtn{display:block;width:100%;text-align:center;background:var(--orange);color:#fff;border:0;border-radius:14px;padding:18px;font:inherit;font-weight:900;font-size:18px;cursor:pointer}
+  .bigbtn.alt{background:var(--card);color:var(--ink);border:1.5px solid var(--line);font-weight:700;font-size:16px}
+  .or{text-align:center;color:var(--muted);font-size:13px;margin:14px 0}
+  .skurow{display:flex;gap:8px}
+  .skurow input{flex:1}
+  .skurow button{font:inherit;font-weight:700;border:0;border-radius:10px;background:var(--ink);color:var(--paper);padding:0 18px;cursor:pointer}
+  #preview{display:none;width:100%;max-height:220px;object-fit:contain;border-radius:12px;margin-top:14px;background:var(--card)}
+  .result{margin-top:16px;border-radius:16px;padding:18px;border:2px solid var(--line);background:var(--card)}
+  .result.yes{border-color:#1a9b4b;background:#e8f8ee;color:#0d3d20}
+  .result.maybe{border-color:var(--orange);background:#fff1e6;color:#4a2306}
+  .result.no{border-color:var(--line)}
+  .verdict{font-size:24px;font-weight:900;margin:0 0 6px}
+  .result .line{font-size:15px;margin:4px 0;line-height:1.45}
+  .result .bigprice{font-family:'JetBrains Mono',monospace;font-size:34px;font-weight:500}
+  .result a{color:inherit;font-weight:700}
+  .spin{display:inline-block;width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--orange);border-radius:50%;animation:s 0.8s linear infinite;vertical-align:-3px;margin-right:8px}
+  @keyframes s{to{transform:rotate(360deg)}}
+  .tip{font-size:13px;color:var(--muted);margin-top:16px;line-height:1.5}
+  .storebar{background:var(--card);border-bottom:1px solid var(--line);padding:10px 20px}
+  .storebar .row{gap:8px}
+  .mystore{font-weight:700;font-size:15px}
+  .mystore small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
+  .btn{font:inherit;font-weight:700;font-size:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:9px 13px;cursor:pointer}
+  .btn:hover{border-color:var(--orange);color:var(--orange)}
+  .btn.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+  .btn.primary:hover{color:#fff;filter:brightness(1.05)}
+  .storelist{display:grid;gap:8px;margin-top:12px}
+  .storeopt{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;width:100%;font:inherit;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+  .storeopt:hover,.storeopt.sel{border-color:var(--orange)}
+  .storeopt b{display:block}
+  .storeopt span{color:var(--muted);font-size:13px}
+  .dist{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--orange);white-space:nowrap}
+  .pill.user{background:#1a9b4b;color:#fff;font-weight:700}
+  .pill.mine{background:var(--ink);color:var(--paper);font-weight:700}
+  .finds{font-size:12.5px;color:#1a9b4b;font-weight:700}
+  .live{font-size:13px;opacity:.95}
+  .report{margin-top:12px;display:grid;gap:8px}
+  .report input{width:100%}
+  .ok{color:#1a9b4b;font-weight:700}
+  .err{color:#b3261e;font-weight:700}
+  .thumb{flex:0 0 72px;width:72px;height:72px;border-radius:12px;background:#fff;object-fit:contain;border:1px solid var(--line)}
+  .countdown{display:inline-flex;align-items:center;gap:6px;margin-top:12px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:700}
+  .countdown b{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:16px;min-width:5ch}
+  .card{cursor:pointer;transition:border-color .15s}
+  .card:hover{border-color:var(--orange)}
+  .card:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+  .more{color:var(--orange);font-weight:700}
+  .sheet.wide{max-width:720px}
+  .dhead{display:flex;gap:16px;align-items:flex-start;margin-bottom:14px}
+  .dhead img,.dhead .icon{flex:0 0 112px;width:112px;height:112px;border-radius:14px;background:#fff;object-fit:contain;border:1px solid var(--line);font-size:48px}
+  .dhead h2{font-size:20px;line-height:1.25;margin:2px 0 6px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 18px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+  .stat b{display:block;font-size:22px;font-weight:900;color:var(--orange)}
+  .stat span{font-size:12px;color:var(--muted)}
+  .sec{font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:18px 0 8px;font-weight:700}
+  .usmap{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;max-width:520px}
+  .tile{aspect-ratio:1;border-radius:5px;background:var(--line);color:var(--muted);font-size:clamp(8px,2.2vw,11px);font-weight:700;display:grid;place-items:center}
+  .tile.on{color:#fff}
+  .tile.mine{outline:2.5px solid var(--ink);outline-offset:1px}
+  .legend{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .bars{display:grid;gap:6px}
+  .bar{display:grid;grid-template-columns:120px 1fr 34px;align-items:center;gap:8px;font-size:14px}
+  .bar .tr{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+  .bar .tr i{display:block;height:100%;background:var(--orange);border-radius:6px}
+  .bar .n{font-family:'JetBrains Mono',monospace;text-align:right}
+  .flist{display:grid;gap:6px}
+  .frow{display:flex;justify-content:space-between;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14px}
+  .frow.mine{border-color:var(--ink);font-weight:700}
+  .frow span{color:var(--muted);white-space:nowrap}
+  .dactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .spanel{background:var(--card);border:1.5px solid var(--orange);border-radius:14px;padding:14px 16px;margin-bottom:16px}
+  .spanel h3{margin:0 0 4px;font-size:17px}
+  .spanel .legend{margin:0 0 10px}
+  .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+  .sstore{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;background:var(--paper)}
+  .sstore.mine{border-color:var(--ink)}
+  .sstore b{display:block;margin-bottom:4px}
+  .sstore ul{margin:0;padding-left:18px;color:var(--muted);font-size:13px}
+  .sstore li button{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line)}
+  .sstore li button:hover{color:var(--orange)}
+  .instate{font-size:12.5px;font-weight:700}
+  button.bar{all:unset;display:grid;grid-template-columns:120px 1fr 34px;align-items:center;gap:8px;font-size:14px;cursor:pointer;border-radius:6px;padding:2px 4px}
+  button.bar:hover,button.bar.sel{background:var(--tag)}
+  .tile[role=button]{cursor:pointer}
+  .tile.sel{outline:3px solid var(--orange);outline-offset:1px;transform:scale(1.08)}
+  .frow.link{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14px;cursor:pointer;width:100%}
+  .frow.link:hover{border-color:var(--orange)}
+  .frow.link b{font-weight:700}
+  .frow.found{border-color:#1a9b4b}
+  .near .sec{margin-top:14px}
+  .tip2{font-size:15px;line-height:1.5;margin:0 0 4px}
+  .tabs{background:var(--ink);padding:0 20px}
+  .tabs .row{gap:4px}
+  .tab{color:var(--paper);opacity:.75;text-decoration:none;font-weight:700;font-size:15px;padding:12px 14px;border-bottom:3px solid transparent}
+  .tab[aria-current]{opacity:1;border-bottom-color:var(--orange)}
+  .tab:hover{opacity:1}
+  .tips{padding:22px 20px 60px;max-width:900px}
+  .tips h2{font-size:22px;font-weight:900;margin:28px 0 8px}
+  .tips h2:first-child{margin-top:4px}
+  .lead{font-size:16px;line-height:1.55;margin:0 0 14px}
+  .tipgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  .tcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .tcard h3{margin:0 0 6px;font-size:16px}
+  .tcard p{margin:0;font-size:14.5px;line-height:1.5}
+  .endings{display:grid;gap:8px}
+  .ending{display:grid;grid-template-columns:70px 1fr;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px}
+  .ending b{font-family:'JetBrains Mono',monospace;font-size:24px;color:var(--orange)}
+  .ending.hot{border-color:var(--orange)}
+  .ending.penny{border-color:#1a9b4b}
+  .ending.penny b{color:#1a9b4b}
+  .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .calc label{display:grid;gap:6px;font-weight:700;font-size:14px}
+  .calcout{grid-column:1/-1;font-size:15px;padding:12px;border-radius:10px;background:var(--paper)}
+  .calcout b{font-size:22px;display:block;margin-bottom:4px}
+  .calcout.great{background:#e8f8ee;color:#0d3d20}
+  .calcout.good{background:#fff1e6;color:#4a2306}
+  .checks{padding-left:20px;line-height:1.6;font-size:15px}
+  .checks li{margin-bottom:6px}
+  .swatch{display:inline-block;width:14px;height:10px;border-radius:3px;vertical-align:middle}
+  .swatch.y{background:hsl(50 85% 48%)} .swatch.g{background:hsl(140 65% 38%)}
+  .dealfilters{gap:8px;margin-bottom:12px}
+  .deals{display:grid;gap:10px}
+  .deal{all:unset;box-sizing:border-box;display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;width:100%}
+  .deal:hover{border-color:var(--orange)}
+  .deal .icon{width:72px;height:72px;font-size:32px}
+  .dmid{min-width:0}
+  .dmid .name{font-weight:700;font-size:15px;line-height:1.3;margin-bottom:3px}
+  .mrow{display:flex;align-items:center;gap:10px;margin-top:8px;grid-column:1/-1}
+  .meter{flex:1;max-width:280px;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+  .meter i{display:block;height:100%;border-radius:6px;transition:width .3s}
+  .mlabel{font-weight:900;font-size:13.5px;white-space:nowrap}
+  .dprice{text-align:right;font-family:'JetBrains Mono',monospace}
+  .dprice b{display:block;font-size:20px;color:var(--ink)}
+  .dprice s{color:var(--muted);font-size:13px}
+  @media (max-width:520px){.deal{grid-template-columns:56px 1fr auto}.deal .thumb,.deal .icon{width:56px;height:56px;flex-basis:56px}}
+  .expire{font-weight:800;font-size:15px;margin:6px 0 10px;padding:8px 12px;border-radius:10px;background:var(--paper);border:1px solid var(--line)}
+  .expire.soon{background:#ffe9e6;color:#8a1c0f;border-color:#f1a99f}
+  .hdrbtns{position:absolute;top:22px;right:20px;display:flex;gap:8px}
+  @media (max-width:560px){.hdrbtns{position:static;margin-top:12px;flex-wrap:wrap}}
+  .homebtn{font:inherit;font-weight:700;font-size:14px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 14px;cursor:pointer}
+  header .wrap{position:relative}
+  .steps{display:grid;gap:10px}
+  .cardside{display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin-left:auto}
+  .star{font:inherit;font-size:22px;line-height:1;background:transparent;border:0;color:var(--muted);cursor:pointer;padding:2px 4px}
+  .star.on{color:#e6a700}
+  .star:hover{color:#e6a700}
+  .pill.newp{background:#e6a700;color:#201600;font-weight:800}
+  .watchchip{font:inherit;font-weight:700;font-size:14px;margin:0 0 12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer}
+  .watchchip.hot{background:#fff4d6;border-color:#e6a700;color:#4a3500}
+  .mod{display:inline-flex;gap:4px;align-items:center;margin-left:6px}
+  .mini{font:inherit;font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:3px 7px;cursor:pointer}
+  .mini:hover{border-color:var(--orange)}
+  .mini.danger{color:#b3261e}
+  .mini:disabled{opacity:.6;cursor:default}
+  .flagn{font-size:12px;font-weight:800;color:#b3261e}
+  .admin{border-color:#b3261e}
+  .lead{display:flex;align-items:center;gap:8px}
+  .av{width:24px;height:24px;border-radius:50%}
+  .tagline{margin:8px 0 0;font-size:17px;font-weight:700;opacity:1}
+  .warn{background:#fff4d6;color:#4a3500;border:1.5px solid #f0b400;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45;margin:6px 0 10px;font-weight:600}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1><span>$0.01</span>Penny Radar</h1>
+  <div class="hdrbtns"><button class="homebtn" id="authBtn" type="button" hidden>Sign in</button><button class="homebtn" id="addHome" type="button">📲 Add to phone</button></div>
+  <p class="tagline">Find Home Depot penny items and clearance deals near you</p>
+  <p id="sub">Community-reported penny finds</p>
+  <div class="countdown" id="countdown" aria-live="off">⏱ Next update in <b id="cd">--:--</b></div>
+</div></header>
+
+<nav class="tabs" aria-label="Sections"><div class="wrap row">
+  <a class="tab" id="tabList" href="#list" aria-current="page">🌎 Penny list</a>
+  <a class="tab" id="tabDeals" href="#deals">🏷️ Deals near me</a>
+  <a class="tab" id="tabTips" href="#tips">💡 Tips &amp; good deals</a>
+</div></nav>
+
+<div class="storebar"><div class="wrap row">
+  <div class="mystore" id="myStore">📍 No store picked<small>Pick your store to see finds there and tag your reports</small></div>
+  <button class="btn" id="pickStore" style="margin-left:auto">Choose store</button>
+</div></div>
+
+<div class="sheet-bg" id="storeBg" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="sheet">
+    <button class="x" id="closeStore" aria-label="Close">×</button>
+    <h2 id="stTitle">Find your Home Depot</h2>
+    <p class="sub">Enter your ZIP code to see the closest stores.</p>
+    <form class="skurow" id="zipForm">
+      <input id="zipIn" inputmode="numeric" maxlength="5" placeholder="ZIP code, e.g. 02860" aria-label="ZIP code" autocomplete="postal-code">
+      <button type="submit">Search</button>
+    </form>
+    <div class="storelist" id="storeList"></div>
+  </div>
+</div>
+
+<div class="controls" id="controlsBar"><div class="wrap row">
+  <input id="q" type="search" placeholder="Search item, brand or SKU…" aria-label="Search">
+  <select id="state" aria-label="State"><option value="">All states</option></select>
+  <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+  <select id="src" aria-label="Show">
+    <option value="">All items</option>
+    <option value="users">Found by site users</option>
+    <option value="mine">Found at my store</option>
+    <option value="near">Found near me (25 mi)</option>
+    <option value="watch">⭐ My watch list</option>
+  </select>
+  <select id="sort" aria-label="Sort">
+    <option value="recent">Newest first</option>
+    <option value="reports">Most reports</option>
+    <option value="states">Most states</option>
+    <option value="name">A–Z</option>
+  </select>
+  <span class="count" id="count"></span>
+</div></div>
+
+<main id="listView"><div class="wrap">
+  <div class="note">
+    <b>Before you go:</b> these are community reports, not an official Home Depot list. <b>Not every store will have these items at a penny</b>, even in a state where one was found. Penny status varies store to store, and store policy says penny items are supposed to be pulled, so a register may refuse the sale. Check the SKU in the Home Depot app for your store first — a yellow clearance tag ending in <b>.03</b> or <b>.02</b> is the usual sign an item is close to pennying out. The state filter only covers states shown in each item's top reports. Found one yourself? Tap the orange button at the bottom and add it so everyone can see it.
+  </div>
+  <div id="adminPanel"></div>
+  <button class="watchchip" id="watchChip" type="button" hidden></button>
+  <div id="nearPanel"></div>
+  <div id="statePanel"></div>
+  <div class="grid" id="grid"></div>
+  <div id="leaders" style="margin-top:22px"></div>
+</div></main>
+
+<section id="dealsView" hidden>
+<div class="wrap tips">
+  <h2>🏷️ Good deals within 30 miles</h2>
+  <p class="lead" id="dealsLead">Clearance deals and penny finds that people reported at stores near you. The meter shows how good each deal is: <span class="swatch y"></span> yellow is okay, <span class="swatch g"></span> greener is better.</p>
+  <div class="dealfilters row">
+    <select id="dealType" aria-label="Type of deal"><option value="">All deals</option><option value="sale">Sale &amp; clearance (not penny)</option><option value="penny">Penny items only</option></select>
+    <select id="dealSort" aria-label="Sort deals"><option value="pct">Best deal first</option><option value="dist">Closest first</option><option value="new">Newest first</option></select>
+    <select id="dealMin" aria-label="Minimum discount"><option value="0">Any discount</option><option value="50">50% off or more</option><option value="75">75% off or more</option></select>
+  </div>
+  <div id="dealsList" class="deals"></div>
+  <p class="legend">Deals come from people using this site, penny reports in nearby states, and Home Depot sale prices found in deal articles each hour. 🌎 penny reports only say the state, so not every store will have them. Prices can change or items can sell out at any time. Scan the item in the Home Depot app at the store to see the current price. To add a deal, tap the orange button, check the item, and tap 💰 Share this deal.</p>
+</div>
+</section>
+
+<section id="tipsView" hidden>
+<div class="wrap tips">
+  <h2>💡 How to find penny items</h2>
+  <p class="lead">Penny items are clearance items that were supposed to be pulled from the shelf but got missed. Home Depot doesn't publish them and doesn't promote them, so finding one takes some luck and a few habits.</p>
+
+  <div class="tipgrid">
+    <div class="tcard"><h3>📱 Scan everything in the app</h3><p>Set your store in the Home Depot app, then scan barcodes with it. The app shows the price at your store, and that's the quickest way to see if something has dropped to $0.01. The shelf tag is often old.</p></div>
+    <div class="tcard"><h3>🏷️ Look for yellow clearance tags</h3><p>Clearance tags are yellow. Items close to pennying out usually have a tag price ending in <b>.03</b>. Scan those first.</p></div>
+    <div class="tcard"><h3>🔍 Check the forgotten spots</h3><p>Bottom shelves, overhead racks, endcaps, the back corners, the returns cart and damaged-box areas. Items in the wrong spot often get missed when penny items are pulled.</p></div>
+    <div class="tcard"><h3>🗓️ Go often</h3><p>Markdowns happen on a schedule that varies by store. Shoppers who visit the same few stores regularly learn when new markdowns show up.</p></div>
+    <div class="tcard"><h3>🧾 Use self-checkout</h3><p>If something scans at $0.01, many shoppers use self-checkout. Be ready for it not to work: store policy says penny items should be pulled, and an employee may stop the sale.</p></div>
+    <div class="tcard"><h3>🤝 Be respectful</h3><p>Don't hide items, don't argue with staff, and don't clear a whole shelf. Leave some for others and share what you find on this site.</p></div>
+  </div>
+
+  <h2>🏷️ What the clearance price endings mean</h2>
+  <p class="lead">Shoppers have noticed a pattern in the last digit of Home Depot clearance prices. Home Depot doesn't confirm it, and it varies by store, but it's a useful guide.</p>
+  <div class="endings">
+    <div class="ending"><b>.06</b><span>First markdown. Usually a modest discount. It still has a way to go.</span></div>
+    <div class="ending"><b>.04</b><span>Often around 50% off the original price.</span></div>
+    <div class="ending hot"><b>.03</b><span>Usually the final markdown. The next step is often $0.01, so scan these in the app.</span></div>
+    <div class="ending"><b>.02</b><span>Often around 75% off. Some stores use .02 near the end too.</span></div>
+    <div class="ending penny"><b>.01</b><span>A penny item. It's supposed to be pulled from the shelf, so the sale may be refused.</span></div>
+  </div>
+  <p class="legend">Shoppers say items with these endings often reach a penny a few months after their clearance date, but it can take much longer at some stores.</p>
+
+  <h2>🧮 Is this a good deal?</h2>
+  <div class="calc">
+    <label>Original price <input id="calcOrig" inputmode="decimal" placeholder="e.g. 49.97"></label>
+    <label>Price on the tag <input id="calcNow" inputmode="decimal" placeholder="e.g. 12.03"></label>
+    <div id="calcOut" class="calcout">Enter both prices to see the discount.</div>
+  </div>
+
+  <h2>✅ How to tell if it's a really good deal</h2>
+  <ul class="checks">
+    <li><b>50% off or more</b> on a yellow tag is a strong clearance price. 75% or more is about as low as it goes before a penny.</li>
+    <li><b>Check the app price.</b> If the app shows a lower price than the tag, the item has been marked down again since the tag was printed.</li>
+    <li><b>Look at homedepot.com.</b> If it's on sale online for less, the in-store clearance may not be a deal at all.</li>
+    <li><b>Read the tag date.</b> Clearance tags often show when the item was marked down. Older tags mean it's further along.</li>
+    <li><b>Make sure it's complete.</b> Open-box and damaged items can be missing parts, so check before you buy.</li>
+    <li><b>Know the return rules.</b> Clearance items can have different return rules, so ask at checkout if you're unsure.</li>
+  </ul>
+  <p class="legend">These tips come from shopper reports and penny-hunting guides, not from Home Depot. Prices and policies vary by store.</p>
+</div>
+</section>
+
+
+<button class="fab" id="openCheck">🔎 Check an item</button>
+
+<div class="sheet-bg" id="sheetBg" role="dialog" aria-modal="true" aria-labelledby="chkTitle">
+  <div class="sheet">
+    <button class="x" id="closeCheck" aria-label="Close">×</button>
+    <h2 id="chkTitle">Is it a penny?</h2>
+    <p class="sub">Snap the shelf or clearance tag, or type the SKU.</p>
+
+    <div id="photoBox">
+      <label class="bigbtn" for="cam">📷 Take photo of price tag</label>
+      <input id="cam" type="file" accept="image/*" capture="environment" hidden>
+      <div class="or">or</div>
+    </div>
+
+    <form class="skurow" id="skuForm">
+      <input id="skuIn" inputmode="numeric" placeholder="SKU, e.g. 1012-388-248" aria-label="SKU">
+      <button type="submit">Check</button>
+    </form>
+
+    <img id="preview" alt="Your tag photo">
+    <div id="out"></div>
+
+    <p class="tip">The tag doesn't always show the register price. Penny items often still carry their old yellow clearance tag. To see your store's live price, scan the barcode in the Home Depot app. If it shows $0.01 there, the item is a penny.</p>
+  </div>
+</div>
+
+<div class="sheet-bg" id="itemBg" role="dialog" aria-modal="true" aria-labelledby="itTitle">
+  <div class="sheet wide">
+    <button class="x" id="closeItem" aria-label="Close">×</button>
+    <div id="itemBody"></div>
+  </div>
+</div>
+
+<div class="sheet-bg" id="dealBg" role="dialog" aria-modal="true" aria-labelledby="dlTitle">
+  <div class="sheet wide">
+    <button class="x" id="closeDeal" aria-label="Close">×</button>
+    <div id="dealBody"></div>
+  </div>
+</div>
+
+<div class="sheet-bg" id="homeBg" role="dialog" aria-modal="true" aria-labelledby="hmTitle">
+  <div class="sheet">
+    <button class="x" id="closeHome" aria-label="Close">×</button>
+    <h2 id="hmTitle">📲 Put it on your phone</h2>
+    <p class="sub">Add the site to your home screen so it opens like an app when you're in the store.</p>
+    <div class="steps">
+      <div class="tcard"><h3>iPhone or iPad (Safari)</h3><p>1. Open this page in Safari.<br>2. Tap the Share button (the square with an arrow).<br>3. Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</p></div>
+      <div class="tcard"><h3>Android (Chrome)</h3><p>1. Open this page in Chrome.<br>2. Tap the ⋮ menu in the top right.<br>3. Tap <b>Add to Home screen</b>, then <b>Add</b>.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-bg" id="authBg" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <button class="x" id="closeAuth" aria-label="Close">×</button>
+    <div id="authBody"></div>
+  </div>
+</div>
+
+<footer>Data: community reports from <a href="https://www.pennycentral.com/penny-list">PennyCentral</a>, refreshed automatically, plus finds added by users of this site. Store list via SerpApi. Not affiliated with The Home Depot.</footer>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script id="seed" type="application/json">{"updatedAt": "2026-11-29T17:45:00Z", "source": "PennyCentral", "items": [{"name": "20-32 AWG Low Voltage Wire Stripper/Cutter with Dipped Grip", "brand": "Milwaukee", "sku": "1010362919", "lastSeen": "2026-11-29", "reports": 30, "nstates": 15, "states": [{"st": "FL", "n": 4}, {"st": "PA", "n": 3}, {"st": "TX", "n": 3}, {"st": "WA", "n": 3}], "cat": "Tools"}, {"name": "Alberson Collection 4-Light Brushed Nickel LED Vanity Light, Frosted Shade", "brand": "Home Decorators Collection", "sku": "1001514599", "lastSeen": "2026-11-29", "reports": 5, "nstates": 5, "states": [{"st": "OH", "n": 1}, {"st": "KS", "n": 1}, {"st": "RI", "n": 1}, {"st": "NM", "n": 1}], "cat": "Lighting"}, {"name": "800 Lumen LED Rechargeable Detachable Tripod Work Light", "brand": "Husky", "sku": "1012388248", "lastSeen": "2026-11-29", "reports": 131, "nstates": 29, "states": [{"st": "CA", "n": 30}, {"st": "TX", "n": 19}, {"st": "NY", "n": 14}, {"st": "NJ", "n": 11}], "cat": "Lighting"}, {"name": "Z320R 42 in. 21.5 HP Dual Hydrostatic V-Twin Zero Turn Riding Mower", "brand": "John Deere", "sku": "1008626687", "lastSeen": "2026-11-29", "reports": 21, "nstates": 13, "states": [{"st": "FL", "n": 4}, {"st": "AZ", "n": 3}, {"st": "CA", "n": 3}, {"st": "TX", "n": 2}], "cat": "Outdoor"}, {"name": "12 in. Rough-In Two-Piece Dual Flush Elongated Toilet in White", "brand": "Glacier Bay", "sku": "215583", "lastSeen": "2026-11-29", "reports": 215, "nstates": 37, "states": [{"st": "CA", "n": 23}, {"st": "FL", "n": 17}, {"st": "NY", "n": 16}, {"st": "GA", "n": 14}], "cat": "Bath & Plumbing"}, {"name": "20 gal. Heavy-Duty Moving and Storage Bag, Gray (2-Pack)", "brand": "Durasack", "sku": "1015277793", "lastSeen": "2026-11-29", "reports": 19, "nstates": 13, "states": [{"st": "TX", "n": 3}, {"st": "IL", "n": 2}, {"st": "AK", "n": 2}, {"st": "FL", "n": 2}], "cat": "Storage"}, {"name": "9 in. 6/9 TPI AMPED Demo Demon Carbide Reciprocating Saw Blade (2-Pack)", "brand": "Diablo", "sku": "1013121027", "lastSeen": "2026-11-29", "reports": 2, "nstates": 2, "states": [{"st": "NM", "n": 1}, {"st": "TX", "n": 1}], "cat": "Tools"}, {"name": "Paige Single Handle Pull-Down Kitchen Faucet, Stainless", "brand": "Glacier Bay", "sku": "1014896259", "lastSeen": "2026-11-29", "reports": 2, "nstates": 2, "states": [{"st": "CO", "n": 1}, {"st": "MD", "n": 1}], "cat": "Bath & Plumbing"}, {"name": "Unnamed item (SKU only)", "brand": "\u2014", "sku": "626416", "lastSeen": "2026-11-29", "reports": 1, "nstates": 1, "states": [{"st": "VA", "n": 1}], "cat": "Other"}, {"name": "25 ft. 14/3 Medium Duty Indoor/Outdoor Extension Cord, Red/Black", "brand": "Husky", "sku": "277533", "lastSeen": "2026-11-29", "reports": 17, "nstates": 8, "states": [{"st": "NY", "n": 4}, {"st": "ME", "n": 3}, {"st": "TX", "n": 3}, {"st": "TN", "n": 2}], "cat": "Electrical"}, {"name": "Smart Lighting Motion Activated Outdoor LED Spotlight, Battery", "brand": "Ring", "sku": "1004296682", "lastSeen": "2026-11-28", "reports": 15, "nstates": 11, "states": [{"st": "CA", "n": 3}, {"st": "IL", "n": 2}, {"st": "NV", "n": 2}, {"st": "TN", "n": 1}], "cat": "Smart Home"}, {"name": "1-1/4 in. Platinum Closet Pole End Caps (2-Pack)", "brand": "Everbilt", "sku": "871381", "lastSeen": "2026-11-28", "reports": 1, "nstates": 1, "states": [{"st": "FL", "n": 1}], "cat": "Hardware"}, {"name": "800 lb. Capacity D-Handle Hand Truck", "brand": "Milwaukee", "sku": "168674", "lastSeen": "2026-11-28", "reports": 102, "nstates": 25, "states": [{"st": "CA", "n": 16}, {"st": "TX", "n": 10}, {"st": "IL", "n": 8}, {"st": "TN", "n": 6}], "cat": "Storage"}, {"name": "Sedgewood 36.5 in. Single Sink Bath Vanity", "brand": "Home Decorators Collection", "sku": "1003619901", "lastSeen": "2026-11-28", "reports": 1, "nstates": 1, "states": [{"st": "CA", "n": 1}], "cat": "Bath & Plumbing"}, {"name": "12000/6000 Lumen Portable LED Work Light", "brand": "Husky", "sku": "1006374596", "lastSeen": "2026-11-28", "reports": 58, "nstates": 21, "states": [{"st": "CA", "n": 9}, {"st": "FL", "n": 6}, {"st": "IL", "n": 5}, {"st": "OH", "n": 5}], "cat": "Lighting"}, {"name": "Higgins 56.25 in. Black Tripod Floor Lamp", "brand": "Hampton Bay", "sku": "1007077866", "lastSeen": "2026-11-27", "reports": 3, "nstates": 3, "states": [{"st": "FL", "n": 1}, {"st": "CT", "n": 1}, {"st": "TX", "n": 1}], "cat": "Lighting"}, {"name": "12.4 x 5.5 in. Large Porcelain Coated Grill Heat Tent", "brand": "Universal", "sku": "1001541893", "lastSeen": "2026-11-27", "reports": 3, "nstates": 2, "states": [{"st": "TX", "n": 2}, {"st": "GA", "n": 1}], "cat": "Outdoor"}, {"name": "15 Amp Tamper-Resistant Duplex Outlet with Dual USB-C", "brand": "Leviton", "sku": "1005617865", "lastSeen": "2026-11-27", "reports": 2, "nstates": 2, "states": [{"st": "DE", "n": 1}, {"st": "UT", "n": 1}], "cat": "Electrical"}, {"name": "Tupelo 30 in. Single Sink Bath Vanity in Midnight Blue", "brand": "Home Decorators Collection", "sku": "1006675268", "lastSeen": "2026-11-27", "reports": 3, "nstates": 2, "states": [{"st": "CO", "n": 2}, {"st": "IL", "n": 1}], "cat": "Bath & Plumbing"}, {"name": "2 in. Cordless Coil Siding and Fencing Nailer", "brand": "Paslode", "sku": "1013220221", "lastSeen": "2026-11-27", "reports": 5, "nstates": 3, "states": [{"st": "MD", "n": 2}, {"st": "FL", "n": 2}, {"st": "NY", "n": 1}], "cat": "Tools"}, {"name": "Monaco Oak 22 MIL Click Lock Waterproof Vinyl Plank", "brand": "Lifeproof", "sku": "1014175343", "lastSeen": "2026-11-26", "reports": 16, "nstates": 10, "states": [{"st": "FL", "n": 3}, {"st": "MI", "n": 3}, {"st": "VA", "n": 2}, {"st": "OR", "n": 2}], "cat": "Flooring"}, {"name": "Wayne Canyon Oak 12 MIL Waterproof Luxury Vinyl Plank", "brand": "Home Decorators Collection", "sku": "1012697616", "lastSeen": "2026-11-26", "reports": 3, "nstates": 3, "states": [{"st": "MA", "n": 1}, {"st": "PA", "n": 1}, {"st": "KY", "n": 1}], "cat": "Flooring"}, {"name": "MAX Alkaline AAA Batteries (30-Pack)", "brand": "Energizer", "sku": "1002580883", "lastSeen": "2026-11-26", "reports": 3, "nstates": 3, "states": [{"st": "OR", "n": 1}, {"st": "MA", "n": 1}, {"st": "WV", "n": 1}], "cat": "Electrical"}, {"name": "Unnamed item (SKU only)", "brand": "\u2014", "sku": "1008626686", "lastSeen": "2026-11-26", "reports": 1, "nstates": 1, "states": [{"st": "MD", "n": 1}], "cat": "Other"}, {"name": "Unnamed item (SKU only)", "brand": "\u2014", "sku": "1010139541", "lastSeen": "2026-11-26", "reports": 3, "nstates": 3, "states": [{"st": "OK", "n": 1}, {"st": "IL", "n": 1}, {"st": "CO", "n": 1}], "cat": "Other"}, {"name": "3000 Series 36 x 80 in. Charcoal Gray Full View Storm Door", "brand": "Andersen", "sku": "1008568658", "lastSeen": "2026-11-25", "reports": 1, "nstates": 1, "states": [{"st": "VA", "n": 1}], "cat": "Doors & Railing"}, {"name": "8 ft. 6-Outlet Surge Protector, White", "brand": "Commercial Electric", "sku": "189661", "lastSeen": "2026-11-25", "reports": 1, "nstates": 1, "states": [{"st": "FL", "n": 1}], "cat": "Electrical"}, {"name": "Floodlight Cam Wired Pro Smart Security Camera", "brand": "Ring", "sku": "1006104733", "lastSeen": "2026-11-25", "reports": 11, "nstates": 7, "states": [{"st": "TX", "n": 3}, {"st": "IL", "n": 2}, {"st": "FL", "n": 2}, {"st": "GA", "n": 1}], "cat": "Smart Home"}, {"name": "Unnamed item (SKU only)", "brand": "\u2014", "sku": "340995", "lastSeen": "2026-11-25", "reports": 1, "nstates": 1, "states": [{"st": "TN", "n": 1}], "cat": "Other"}, {"name": "15 Amp 10 in. Pro Jobsite Table Saw with Stand", "brand": "Ridgid", "sku": "1004372760", "lastSeen": "2026-11-25", "reports": 9, "nstates": 6, "states": [{"st": "SC", "n": 2}, {"st": "CA", "n": 2}, {"st": "FL", "n": 2}, {"st": "VA", "n": 1}], "cat": "Tools"}, {"name": "36 in. Matte Black Aluminum Deck Railing End Post Kit", "brand": "Peak Aluminum Railing", "sku": "1014161663", "lastSeen": "2026-11-24", "reports": 1, "nstates": 1, "states": [{"st": "GA", "n": 1}], "cat": "Doors & Railing"}, {"name": "42 in. Matte Black Aluminum Deck Railing Stair Post Kit", "brand": "Peak Aluminum Railing", "sku": "1014161742", "lastSeen": "2026-11-24", "reports": 1, "nstates": 1, "states": [{"st": "GA", "n": 1}], "cat": "Doors & Railing"}, {"name": "Matte Black Aluminum Railing Horizontal Angle Bracket", "brand": "Peak Aluminum Railing", "sku": "1010898517", "lastSeen": "2026-11-24", "reports": 1, "nstates": 1, "states": [{"st": "GA", "n": 1}], "cat": "Doors & Railing"}, {"name": "Matte Black Aluminum Railing Stair Bracket Kit", "brand": "Peak Aluminum Railing", "sku": "1010898490", "lastSeen": "2026-11-24", "reports": 1, "nstates": 1, "states": [{"st": "GA", "n": 1}], "cat": "Doors & Railing"}, {"name": "36 in. Aluminum Mid Post Kit, Matte Black, Cable Railing", "brand": "Peak Products", "sku": "1013662637", "lastSeen": "2026-11-24", "reports": 1, "nstates": 1, "states": [{"st": "GA", "n": 1}], "cat": "Doors & Railing"}, {"name": "ONE+ HP 18V Cordless Pet Stick Vacuum Kit with 4.0 Ah Battery", "brand": "Ryobi", "sku": "1007473601", "lastSeen": "2026-11-24", "reports": 27, "nstates": 12, "states": [{"st": "CA", "n": 5}, {"st": "TN", "n": 3}, {"st": "IN", "n": 3}, {"st": "CO", "n": 3}], "cat": "Tools"}, {"name": "Maxfit Modular 3/8 in. Drive Right Angle Attachment", "brand": "DeWalt", "sku": "1008778891", "lastSeen": "2026-11-24", "reports": 28, "nstates": 13, "states": [{"st": "MN", "n": 4}, {"st": "TX", "n": 4}, {"st": "CA", "n": 4}, {"st": "FL", "n": 3}], "cat": "Tools"}, {"name": "4 oz. Mechanic in a Bottle Synthetic Fuel Additive", "brand": "Mechanic in a Bottle", "sku": "766881", "lastSeen": "2026-11-24", "reports": 2, "nstates": 1, "states": [{"st": "FL", "n": 2}], "cat": "Outdoor"}, {"name": "PACKOUT M18 Battery Rack", "brand": "Milwaukee", "sku": "1007608689", "lastSeen": "2026-11-24", "reports": 8, "nstates": 4, "states": [{"st": "CA", "n": 3}, {"st": "TX", "n": 2}, {"st": "NY", "n": 2}, {"st": "TN", "n": 1}], "cat": "Storage"}, {"name": "Alberson 5 in. Brushed Nickel 2-Light LED Sconce", "brand": "Home Decorators Collection", "sku": "1004871058", "lastSeen": "2026-11-24", "reports": 24, "nstates": 16, "states": [{"st": "OH", "n": 3}, {"st": "NM", "n": 2}, {"st": "TX", "n": 2}, {"st": "CA", "n": 2}], "cat": "Lighting"}, {"name": "Wireless Battery Smart Video Doorbell System", "brand": "Blink", "sku": "1013994799", "lastSeen": "2026-11-24", "reports": 2, "nstates": 2, "states": [{"st": "NM", "n": 1}, {"st": "CA", "n": 1}], "cat": "Smart Home"}, {"name": "5-Tier Steel Wire Shelving Unit with Casters, Chrome (48x72 in.)", "brand": "HDX", "sku": "1005447581", "lastSeen": "2026-11-24", "reports": 4, "nstates": 4, "states": [{"st": "WI", "n": 1}, {"st": "CT", "n": 1}, {"st": "UT", "n": 1}, {"st": "TN", "n": 1}], "cat": "Storage"}, {"name": "AMPED Demo Demon 9 in. 5/7 TPI Carbide Reciprocating Blade", "brand": "Diablo", "sku": "1015665670", "lastSeen": "2026-11-23", "reports": 1, "nstates": 1, "states": [{"st": "NM", "n": 1}], "cat": "Tools"}, {"name": "ONE+ HP 18V Brushless Pet Mesh Filter Stick Vacuum (Tool Only)", "brand": "Ryobi", "sku": "1009074829", "lastSeen": "2026-11-23", "reports": 263, "nstates": 33, "states": [{"st": "CA", "n": 42}, {"st": "TX", "n": 27}, {"st": "NY", "n": 23}, {"st": "FL", "n": 18}], "cat": "Tools"}, {"name": "4-Tier Steel Wire Shelving Unit, Chrome (36x54 in.)", "brand": "HDX", "sku": "564184", "lastSeen": "2026-11-23", "reports": 6, "nstates": 5, "states": [{"st": "AZ", "n": 2}, {"st": "CT", "n": 1}, {"st": "AR", "n": 1}, {"st": "TX", "n": 1}], "cat": "Storage"}, {"name": "Restore Bright White 4x12 in. Ceramic Subway Tile", "brand": "Daltile", "sku": "1004929498", "lastSeen": "2026-11-23", "reports": 2, "nstates": 1, "states": [{"st": "GA", "n": 2}], "cat": "Flooring"}, {"name": "2500 Lumen Rechargeable/Solar LED Work Light", "brand": "Husky", "sku": "1014778870", "lastSeen": "2026-11-22", "reports": 4, "nstates": 4, "states": [{"st": "WA", "n": 1}, {"st": "VA", "n": 1}, {"st": "NV", "n": 1}, {"st": "IL", "n": 1}], "cat": "Lighting"}, {"name": "Cup Dual Mount Cocoa Bronze Cabinet Drawer Pull", "brand": "Liberty", "sku": "1001848471", "lastSeen": "2026-11-22", "reports": 1, "nstates": 1, "states": [{"st": "IL", "n": 1}], "cat": "Hardware"}, {"name": "Artesia 1-3/4 in. Champagne Bronze Cabinet T-Knob", "brand": "Liberty", "sku": "1004682323", "lastSeen": "2026-11-22", "reports": 1, "nstates": 1, "states": [{"st": "IL", "n": 1}], "cat": "Hardware"}, {"name": "T-Post Pulsating Sprinkler", "brand": "Melnor", "sku": "1006710224", "lastSeen": "2026-11-22", "reports": 1, "nstates": 1, "states": [{"st": "IL", "n": 1}], "cat": "Outdoor"}]}</script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const digits=s=>String(s||"").replace(/\D/g,"");
+const fmtSku=s=>s.length===10?`${s.slice(0,4)}-${s.slice(4,7)}-${s.slice(7)}`:s.length===6?`${s.slice(0,3)}-${s.slice(3)}`:s;
+const THUMBS=new Set(["1001514599", "1001541893", "1001848471", "1002580883", "1003619901", "1004296682", "1004372760", "1004682323", "1004871058", "1004929498", "1005447581", "1006104733", "1006374596", "1006675268", "1006710224", "1007077866", "1007473601", "1007608689", "1008568658", "1008626687", "1008778891", "1009074829", "1010362919", "1010898490", "1010898517", "1012388248", "1012697616", "1013121027", "1013220221", "1013662637", "1013994799", "1014161663", "1014161742", "1014175343", "1014778870", "1014896259", "1015277793", "1015665670", "168674", "189661", "215583", "277533", "564184", "766881", "871381"]);
+const DEAL_THUMBS=new Set(["w341022343", "w204279858", "w313118436", "w312440061", "w308802598", "w330107365", "w301191663", "w205914009", "w312135916", "w312485586", "w320222321", "w310730449", "w327889616", "w301867227", "w316724845", "w330544523", "w332484362"]);
+const ICON={"Tools":"🛠️","Lighting":"💡","Outdoor":"🌿","Bath & Plumbing":"🚿","Storage":"📦","Electrical":"🔌",
+  "Smart Home":"📷","Hardware":"🔩","Flooring":"🪵","Doors & Railing":"🚪","Other":"🏷️"};
+const store_={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
+function daysAgo(iso){const d=Math.floor((Date.now()-new Date(iso).getTime())/864e5);return isNaN(d)?999:Math.max(0,d)}
+function ageText(d){return d===0?"Today":d===1?"Yesterday":d+" days ago"}
+
+/* ---------- Data ---------- */
+let LIST=JSON.parse($("seed").textContent);  // replaced by live list from db
+let REPORTS=[];                                // finds added by site users
+let MY=store_.get("myStore");                  // {id,zip,city,st,lat,lon}
+let db=null;
+let LIVE=false; // true once the hourly task has written the list
+
+function items(){
+  // merge the penny list with user reports
+  const map=new Map();
+  for(const it of LIST.items||[]){
+    const sku=digits(it.sku); if(!sku)continue;
+    map.set(sku,{name:String(it.name||"SKU "+sku),brand:String(it.brand||"—"),sku,cat:ICON[it.cat]?it.cat:"Other",image:/^https:\/\/images\.thdstatic\.com\//.test(String(it.image||""))?String(it.image):"",
+      reports:+it.reports||0,nstates:+it.nstates||0,states:Array.isArray(it.states)?it.states.slice(0,4):[],allStates:Array.isArray(it.states)?it.states:[],
+      age:daysAgo(it.lastSeen),userFinds:[],onList:true});
+  }
+  for(const r of REPORTS){
+    const sku=digits(r.sku); if(!sku)continue;
+    let it=map.get(sku);
+    if(!it){it={name:String(r.name||"SKU "+sku),brand:"—",sku,cat:"Other",reports:0,nstates:0,states:[],age:999,userFinds:[],onList:false};map.set(sku,it)}
+    it.userFinds.push(r); it.age=Math.min(it.age,daysAgo(r.ts));
+  }
+  for(const it of map.values()){
+    it.userFinds.sort((a,b)=>String(b.ts).localeCompare(String(a.ts)));
+    it.mine=!!MY&&it.userFinds.some(r=>String(r.storeId)===String(MY.id));
+  }
+  return [...map.values()];
+}
+
+/* ---------- Rendering ---------- */
+function fillFilters(all){
+  const keep=(id,vals)=>{const s=$(id),v=s.value;while(s.options.length>1)s.remove(1);vals.forEach(x=>s.add(new Option(x,x)));s.value=vals.includes(v)?v:""};
+  const sts=new Set();all.forEach(d=>{d.states.forEach(s=>sts.add(s.st));d.userFinds.forEach(r=>r.st&&sts.add(r.st))});
+  keep("state",[...sts].sort()); keep("cat",[...new Set(all.map(d=>d.cat))].sort());
+}
+function render(){
+  const all=items(); fillFilters(all);
+  const q=$("q").value.trim().toLowerCase().replace(/-/g,"");
+  const st=$("state").value, cat=$("cat").value, src=$("src").value, sort=$("sort").value;
+  let L=all.filter(d=>(!q||(d.name+" "+d.brand+" "+d.sku).toLowerCase().replace(/-/g,"").includes(q))
+    &&(!st||d.states.some(s=>s.st===st)||d.userFinds.some(r=>r.st===st))&&(!cat||d.cat===cat)
+    &&(src!=="users"||d.userFinds.length)&&(src!=="mine"||d.mine)&&(src!=="near"||nearFind(d))&&(src!=="watch"||isWatched(d.sku)));
+  const by={recent:(a,b)=>a.age-b.age||b.reports-a.reports,reports:(a,b)=>(b.reports+b.userFinds.length)-(a.reports+a.userFinds.length),
+    states:(a,b)=>b.nstates-a.nstates,name:(a,b)=>a.name.localeCompare(b.name)}[sort];
+  L.sort((a,b)=>((newCount(b.sku)&&isWatched(b.sku))-(newCount(a.sku)&&isWatched(a.sku)))||(b.mine-a.mine)||by(a,b));
+  $("count").textContent=`${L.length} item${L.length===1?"":"s"}`;
+  renderStatePanel(st,all);
+  renderNearPanel();
+  watchSummary(); renderLeaders();
+  if(src==="near"&&!STORE_IDX&&MY)ensureStores().then(ok=>ok&&render());
+  $("grid").innerHTML=L.length?L.map(card).join(""):`<div class="empty">${src==="watch"?"Your watch list is empty. Tap the ☆ on any item to watch it.":src==="mine"&&!MY?"Pick your store first.":src?"No finds from site users yet. Be the first!":"No items match. Try clearing a filter."}</div>`;
+}
+
+function renderStatePanel(st,all){
+  const P=$("statePanel"); P.replaceChildren(); if(!st)return;
+  const name=(typeof STATE_NAMES!=="undefined"&&STATE_NAMES[st])||st;
+  const box=el("div","spanel");
+  box.append(el("h3",null,`🏬 Stores in ${name} with penny finds`));
+  const byStore=new Map();
+  for(const d of all)for(const r of d.userFinds){if(r.st!==st)continue;
+    const k=String(r.storeId);if(!byStore.has(k))byStore.set(k,{id:k,city:r.city,items:new Map(),last:r.ts});
+    const s=byStore.get(k);s.items.set(d.sku,d.name);if(String(r.ts)>String(s.last))s.last=r.ts}
+  const onList=all.filter(d=>d.states.some(s=>s.st===st)).length;
+  if(!byStore.size){
+    box.append(el("p","legend",`${onList} item${onList===1?" was":"s were"} reported in ${name}, but the community list only says which state, not which store. Finds people add on this site show the exact store, so they'll appear here.`));
+  }else{
+    box.append(el("p","legend",`From finds added on this site. ${onList} more item${onList===1?" was":"s were"} reported in ${name} without a store.`));
+    const g=el("div","sgrid");
+    [...byStore.values()].sort((a,b)=>((MY&&b.id===String(MY.id))-(MY&&a.id===String(MY.id)))||b.items.size-a.items.size).forEach(s=>{
+      const mine=MY&&s.id===String(MY.id);
+      const c=el("div","sstore"+(mine?" mine":""));
+      c.append(el("b",null,`${mine?"📍 ":""}Home Depot #${s.id} · ${s.city}`));
+      c.append(el("div","legend",`${s.items.size} item${s.items.size===1?"":"s"} · last find ${ageText(daysAgo(s.last)).toLowerCase()}`));
+      const ul=el("ul");
+      [...s.items].slice(0,6).forEach(([sku,n])=>{const li=el("li");const bt=el("button",null,n);bt.onclick=()=>openItem(sku);li.append(bt);ul.append(li)});
+      if(s.items.size>6)ul.append(el("li",null,`+${s.items.size-6} more`));
+      c.append(ul); g.append(c);
+    });
+    box.append(g);
+  }
+  P.append(box);
+}
+function card(d){
+  const st=$("state").value;
+  const shown=d.states.map(s=>`${esc(s.st)} ${+s.n||0}`).join(" · ");
+  const more=d.nstates-d.states.length;
+  const uf=d.userFinds, last=uf[0];
+  return `<article class="card" data-open="${d.sku}" tabindex="0" role="button" aria-label="${esc(d.name)}: see where it has been found">
+    <div class="top">${THUMBS.has(d.sku)||d.image?`<img class="thumb" src="${THUMBS.has(d.sku)?`thumbs/${d.sku}.webp`:esc(d.image)}" referrerpolicy="no-referrer" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'icon',textContent:'${ICON[d.cat]}'}))">`:`<div class="icon" aria-hidden="true">${ICON[d.cat]}</div>`}
+      <div style="min-width:0;flex:1"><div class="brand">${esc(d.brand)}</div><div class="name">${esc(d.name)}</div></div>
+      <div class="cardside"><div class="price">$0.01</div><button class="star${isWatched(d.sku)?" on":""}" data-star="${d.sku}" type="button" aria-pressed="${isWatched(d.sku)}" aria-label="${isWatched(d.sku)?"Remove from":"Add to"} watch list">${isWatched(d.sku)?"★":"☆"}</button></div></div>
+    <div class="meta">
+      ${isWatched(d.sku)&&newCount(d.sku)?`<span class="pill newp">⭐ ${newCount(d.sku)} new</span>`:""}
+      ${d.mine?`<span class="pill mine">📍 At your store</span>`:""}
+      ${uf.length?`<span class="pill user">${uf.length} site find${uf.length===1?"":"s"}</span>`:""}
+      ${d.onList?`<span class="pill ${d.reports>=50?"hot":""}">${d.reports} report${d.reports===1?"":"s"}</span><span class="pill">${d.nstates} state${d.nstates===1?"":"s"}</span>`:""}
+      <span class="pill">${d.age>=999?"—":ageText(d.age)}</span>
+      <span class="pill">${esc(d.cat)}</span>
+    </div>
+    ${shown?`<div class="states">${shown}${more>0?` · +${more} more`:""}</div>`:""}
+    ${st?(()=>{const ss=[...new Map(uf.filter(r=>r.st===st).map(r=>[String(r.storeId),r])).values()];return ss.length?`<div class="instate">🏬 In ${esc(st)}: ${ss.slice(0,4).map(r=>`#${esc(r.storeId)} ${esc(r.city)}`).join(" · ")}${ss.length>4?` +${ss.length-4} more`:""}</div>`:`<div class="legend">No store-level finds in ${esc(st)} yet</div>`})():""}
+    ${last?`<div class="finds">Last found ${esc(ageText(daysAgo(last.ts)).toLowerCase())} at #${esc(last.storeId)} ${esc(last.city)}, ${esc(last.st)}</div>`:""}
+    <div class="sku"><span>SKU ${fmtSku(d.sku)}</span><button data-sku="${d.sku}">Copy SKU</button></div>
+    <div class="links"><span class="more">See where it's been found →</span></div>
+  </article>`;
+}
+function setSub(){
+  const n=(LIST.items||[]).length, t=LIST.updatedAt?new Date(LIST.updatedAt):null;
+  $("sub").textContent=`${n} community-reported penny finds${t&&!isNaN(t)?` · list updated ${t.toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}`:""}${REPORTS.length?` · ${REPORTS.length} found by site users`:""}`;
+}
+$("grid").addEventListener("click",async e=>{
+  const b=e.target.closest("button[data-sku]"); if(!b)return;
+  try{await navigator.clipboard.writeText(b.dataset.sku);b.textContent="Copied ✓"}catch{b.textContent=b.dataset.sku}
+  setTimeout(()=>b.textContent="Copy SKU",1500);
+});
+["q","state","cat","src","sort"].forEach(id=>$(id).addEventListener("input",render));
+
+/* ---------- Store picker ---------- */
+let STORES=null, ZIPS=null;
+async function loadStoreData(){
+  if(!STORES){const [s,z]=await Promise.all([fetch("stores.json").then(r=>r.json()),fetch("zips.json").then(r=>r.json())]);STORES=s;ZIPS=z}
+}
+function miles(a,b,c,d){const R=3958.8,r=x=>x*Math.PI/180;const h=Math.sin(r(c-a)/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(r(d-b)/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function showMyStore(){
+  const m=$("myStore"); m.replaceChildren();
+  if(MY){m.append("📍 My store: #"+MY.id+" "+MY.city+", "+MY.st);m.append(el("small",null,"ZIP "+MY.zip+" · finds here are marked “At your store”"));$("pickStore").textContent="Change"}
+  else{m.append("📍 No store picked");m.append(el("small",null,"Pick your store to see finds there and tag your reports"));$("pickStore").textContent="Choose store"}
+}
+const stBg=$("storeBg");
+function openStores(){stBg.classList.add("open");setTimeout(()=>$("zipIn").focus(),50)}
+$("pickStore").onclick=openStores;
+$("closeStore").onclick=()=>stBg.classList.remove("open");
+stBg.addEventListener("click",e=>{if(e.target===stBg)stBg.classList.remove("open")});
+$("zipForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const zip=digits($("zipIn").value).padStart(5,"0").slice(-5), box=$("storeList");
+  box.replaceChildren(el("p","sub","Finding stores…"));
+  try{await loadStoreData()}catch{box.replaceChildren(el("p","err","Couldn't load the store list. Try again."));return}
+  const z=ZIPS[zip];
+  if(!z){box.replaceChildren(el("p","err","That ZIP code wasn't found. Check it and try again."));return}
+  const near=STORES.map(s=>({id:s[0],zip:s[1],city:s[2],st:s[3],lat:s[4],lon:s[5],mi:miles(z[0],z[1],s[4],s[5])})).sort((a,b)=>a.mi-b.mi).slice(0,8);
+  box.replaceChildren();
+  near.forEach(s=>{
+    const b=el("button","storeopt"+(MY&&MY.id===s.id?" sel":""));
+    const left=el("div"); left.append(el("b",null,`Home Depot #${s.id}`),el("span",null,`${s.city}, ${s.st} ${s.zip}`));
+    b.append(left,el("span","dist",s.mi<1?"<1 mi":Math.round(s.mi)+" mi"));
+    b.onclick=()=>{MY={id:s.id,zip:s.zip,city:s.city,st:s.st};store_.set("myStore",MY);showMyStore();stBg.classList.remove("open");STORE_IDX=new Map(STORES.map(x=>[String(x[0]),x]));render();renderDeals()};
+    box.append(b);
+  });
+});
+
+/* ---------- In-store checker ---------- */
+const bg=$("sheetBg"), out=$("out");
+$("openCheck").onclick=()=>{
+  bg.classList.add("open");
+  if(sample){out.replaceChildren();$("preview").style.display="none";$("cam").click()} // phones/tablets: straight to the camera
+};
+$("closeCheck").onclick=()=>bg.classList.remove("open");
+bg.addEventListener("click",e=>{if(e.target===bg)bg.classList.remove("open")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){bg.classList.remove("open");stBg.classList.remove("open")}});
+
+function cadence(price){
+  if(price==null||isNaN(price))return null;
+  const c=Math.round(price*100)%100;
+  if(c===3)return "Ends in .03: that's usually the last markdown before an item pennies out. It's worth checking in the app.";
+  if(c===6)return "Ends in .06: usually the first clearance markdown. It's still a while from a penny.";
+  if(c===2||c===4)return "Ends in .0"+c+": that's a clearance markdown. Check the app, because it may already be lower.";
+  return null;
+}
+function showResult({sku,price,orig,name,clearance,note}){
+  out.replaceChildren();
+  const all=items(), hit=sku&&all.find(d=>d.sku===sku);
+  const isPenny=price!=null&&Math.round(price*100)===1;
+  const box=el("div","result "+(isPenny?"yes":hit?"maybe":"no"));
+  box.append(el("p","verdict",isPenny?"✅ PENNY ITEM!":hit?"🟠 On the penny list!":"❌ Not a known penny item"));
+  if(price!=null&&!isNaN(price)){box.append(el("div","bigprice","$"+Number(price).toFixed(2)));box.append(el("p","line","Price on the tag"+(clearance?" (yellow clearance tag)":"")))}
+  if(name||hit)box.append(el("p","line",name||hit.name));
+  if(sku)box.append(el("p","line","SKU "+fmtSku(sku)));
+  if(hit){
+    const bits=[];
+    if(hit.onList)bits.push(`Shoppers reported this at $0.01 ${hit.reports} time${hit.reports===1?"":"s"} in ${hit.nstates} state${hit.nstates===1?"":"s"}.`);
+    if(hit.userFinds.length)bits.push(`Site users found it ${hit.userFinds.length} time${hit.userFinds.length===1?"":"s"}${hit.mine?", including at your store":""}.`);
+    box.append(el("p","line",bits.join(" ")+" Ring it up or scan it in the app to confirm."));
+  }else if(sku)box.append(el("p","line","This SKU isn't on the penny list yet. That only means nobody has reported it."));
+  const cad=cadence(price); if(cad&&!isPenny)box.append(el("p","line",cad));
+  if(note)box.append(el("p","line",note));
+  if(sku)box.append(el("p","legend","To see your store's current price, scan the barcode in the Home Depot app."));
+  out.append(box);
+  if(sku)out.append(reportForm(sku,name||(hit&&hit.name)||"",isPenny));
+  if(sku&&!isPenny)out.append(dealBox(sku,name||(hit&&hit.name)||"",price,orig));
+  if(sku&&!isPenny)out.append(signalBox(sku,name||(hit&&hit.name)||"",price));
+}
+
+/* ---------- Report a find (shared) ---------- */
+function reportForm(sku,name,isPenny){
+  const wrap=el("div","result "+(isPenny?"yes":"no"));
+  wrap.append(el("p","verdict",isPenny?"Add it for everyone":"Did it ring up $0.01?"));
+  if(!db){wrap.append(signInBlurb("Sign in to add finds to the shared list."));return wrap}
+  wrap.append(el("p","line","Only add it if the app or the register showed $0.01. It goes on the list for everyone using this site."));
+  const f=el("form","report");
+  const nm=el("input"); nm.placeholder="Item name (optional)"; nm.value=name; nm.maxLength=140;
+  const where=el("p","line"); 
+  const btn=el("button","bigbtn",MY?"✅ It's a penny! Add it":"Choose your store first"); btn.type="submit";
+  where.textContent=MY?`Store: #${MY.id} ${MY.city}, ${MY.st}`:"You need to pick which store you're in.";
+  const msg=el("p","line");
+  f.append(nm,where,btn,msg);
+  f.addEventListener("submit",async e=>{
+    e.preventDefault();
+    if(!MY){bg.classList.remove("open");openStores();return}
+    btn.disabled=true; msg.className="line"; msg.textContent="Adding…";
+    try{
+      const day=new Date().toISOString().slice(0,10);
+      // one doc per SKU + store + day, so repeat taps don't duplicate
+      await db.collection("reports").doc(`${sku}_${MY.id}_${day}`).set({sku,name:nm.value.trim().slice(0,140),storeId:String(MY.id),city:MY.city,st:MY.st,zip:MY.zip,ts:new Date().toISOString(),...(ME?{by:ME}:{})});
+      msg.className="ok"; msg.textContent="Added! Everyone on the site can see it now. Thanks!";
+      btn.textContent="Added ✓";
+    }catch(err){
+      btn.disabled=false; msg.className="err";
+      msg.textContent=err&&err.code==="invalid_argument"?"Please sign in again, then try once more.":
+        err&&err.code==="quota_exceeded"?"You've reached today's limit. Try again tomorrow.":"Couldn't add it. Check your connection and try again.";
+    }
+  });
+  wrap.append(f); return wrap;
+}
+
+$("skuForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const s=digits($("skuIn").value);
+  $("preview").style.display="none";
+  if(s.length!==6&&s.length!==10){out.replaceChildren(el("div","result no","Home Depot SKUs are 6 or 10 digits. Check the number on the tag."));return}
+  showResult({sku:s});
+});
+
+/* Photo reading: phones and tablets only */
+const isTouchDevice=matchMedia("(pointer:coarse)").matches&&!matchMedia("(hover:hover) and (pointer:fine)").matches;
+$("photoBox").style.display="none";
+function shrink(file){
+  return new Promise((res,rej)=>{
+    const img=new Image(); img.onload=()=>{
+      const m=1400,k=Math.min(1,m/Math.max(img.width,img.height));
+      const c=document.createElement("canvas");c.width=img.width*k;c.height=img.height*k;
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      c.toBlob(b=>b?res(b):rej(new Error("photo")),"image/jpeg",0.85);
+    };img.onerror=rej;img.src=URL.createObjectURL(file);
+  });
+}
+let sample=null;
+$("cam").addEventListener("change",async e=>{
+  const f=e.target.files[0]; e.target.value=""; if(!f||!sample)return;
+  const pv=$("preview"); pv.src=URL.createObjectURL(f); pv.style.display="block";
+  out.replaceChildren(el("div","result no")); out.firstChild.innerHTML='<span class="spin"></span>Reading the tag…';
+  try{
+    out.firstChild.innerHTML='<span class="spin"></span>Reading the tag… (the first time takes a few seconds)';
+    const blob=await shrink(f);
+    const r=await readTag(blob);
+    if(!r.sku&&r.price==null){out.replaceChildren(el("div","result no","I couldn't read that tag. Get closer, hold it steady, avoid glare, or type the SKU above."));return}
+    let sku=digits(r.sku); if(sku.length!==6&&sku.length!==10)sku=null;
+    const price=typeof r.price==="number"?r.price:parseFloat(r.price);
+    const orig=typeof r.orig==="number"?r.orig:parseFloat(r.orig);
+    showResult({sku,price:isNaN(price)?null:price,orig:isNaN(orig)?null:orig,name:null,clearance:false,
+      note:sku?null:"I couldn't find the SKU on the tag. Type it in above to check the penny list."});
+  }catch(err){
+    out.replaceChildren(el("div","result no","Couldn't read the photo. Check your connection, try again, or type the SKU above."));
+  }
+});
+
+/* ---------- Near me, hot stores, about-to-penny, not-a-penny, in-store tips ---------- */
+let SIGNALS=[];
+let WEBDEALS=[];        // from the hourly task: {name,price,orig,source,date,note}          // {kind:"soon"|"notpenny", sku, name, price, storeId, city, st, ts}
+let STORE_IDX=null;      // storeId -> [id,zip,city,st,lat,lon]
+const NEAR_MI=25, HOT_MI=50;
+async function ensureStores(){
+  if(STORE_IDX)return true;
+  try{await loadStoreData();STORE_IDX=new Map(STORES.map(s=>[String(s[0]),s]));return true}catch{return false}
+}
+function myCoords(){if(!MY||!STORE_IDX)return null;const s=STORE_IDX.get(String(MY.id));return s?[s[4],s[5]]:null}
+function distTo(storeId){const me=myCoords();const s=STORE_IDX&&STORE_IDX.get(String(storeId));return me&&s?miles(me[0],me[1],s[4],s[5]):Infinity}
+function nearFind(d){return d.userFinds.some(r=>distTo(r.storeId)<=NEAR_MI)}
+
+function signalsFor(sku,kind){return SIGNALS.filter(x=>x.sku===sku&&x.kind===kind)}
+
+const TIPS={
+  "Tools":"Check the tool clearance endcaps, the bottom shelves of the tool aisles, and the open-box / returns shelf near the front. Small accessories like blades and bits often end up on the wrong peg hook.",
+  "Lighting":"Look on the lighting clearance endcap, the bottom shelves of the lighting aisles, and boxed fixtures up in the overhead racks.",
+  "Outdoor":"Check the garden center clearance carts and back wall, outdoor power equipment near the garden entrance, and seasonal clearance areas.",
+  "Bath & Plumbing":"Check the bath and plumbing clearance endcaps, the bottom shelves of the faucet and vanity aisles, and boxed vanities or toilets in the overhead racks.",
+  "Storage":"Check the storage and organization endcaps, the garage storage aisle, and the overhead racks above it.",
+  "Electrical":"Check the electrical aisle endcaps, the small-parts bins, and the impulse racks near the registers.",
+  "Smart Home":"Check the smart home displays near electrical and lighting, and ask about the locked cases, since cameras and doorbells are often kept there.",
+  "Hardware":"Check the hardware drawers and peg hooks. Small items are often hung on the wrong hook, which is how they get missed when penny items are pulled.",
+  "Flooring":"Check the bottom stacks in the flooring aisles and any leftover or partial boxes near the flooring desk.",
+  "Doors & Railing":"Check the millwork and doors area, the building materials overheads, and the deck and railing section.",
+  "Other":"Check the clearance endcaps, the returns cart near customer service, and any damaged-box or open-box areas."
+};
+
+function renderNearPanel(){
+  const P=$("nearPanel"); if(!P)return; P.replaceChildren();
+  const box=el("div","spanel near");
+  if(!MY){box.append(el("h3",null,"📍 Finds near you"));const p=el("p","legend","Pick your store to see penny finds near you, the stores with the most finds, and items about to penny.");const b=el("button","btn primary","Choose store");b.onclick=openStores;box.append(p,b);P.append(box);return}
+  if(!STORE_IDX){ensureStores().then(ok=>{if(ok)renderNearPanel()});box.append(el("p","legend","Loading nearby finds…"));P.append(box);return}
+  const now=Date.now(), recent=(ts,days)=>now-new Date(ts).getTime()<=days*864e5;
+  const all=items(), bySku=new Map(all.map(d=>[d.sku,d]));
+  // 1. near finds
+  const near=[]; const seen=new Set();
+  for(const r of REPORTS){const k=r.sku+"_"+r.storeId;if(seen.has(k))continue;const mi=distTo(r.storeId);if(mi<=NEAR_MI&&recent(r.ts,30)){seen.add(k);near.push({...r,mi})}}
+  near.sort((a,b)=>a.mi-b.mi||String(b.ts).localeCompare(String(a.ts)));
+  box.append(el("h3",null,`📍 Penny finds within ${NEAR_MI} miles of your store`));
+  if(near.length){const fl=el("div","flist");near.slice(0,8).forEach(r=>fl.append(nearRow(bySku.get(r.sku)?.name||r.name||"SKU "+r.sku,r,r.sku,`${r.mi<1?"<1":Math.round(r.mi)} mi · ${ageText(daysAgo(r.ts)).toLowerCase()}`)));if(near.length>8)fl.append(el("div","legend",`+${near.length-8} more. Choose "Found near me" in the filter above to see them all.`));box.append(fl)}
+  else box.append(el("p","legend","No finds near you in the last 30 days yet. Add yours with the orange button when you find one."));
+  // 2. hot stores
+  const hot=new Map();
+  for(const r of REPORTS){if(!recent(r.ts,14))continue;const mi=distTo(r.storeId);if(mi>HOT_MI)continue;const k=String(r.storeId);const h=hot.get(k)||{id:k,city:r.city,st:r.st,mi,n:0,skus:new Set()};h.n++;h.skus.add(r.sku);hot.set(k,h)}
+  const hs=[...hot.values()].sort((a,b)=>b.skus.size-a.skus.size||a.mi-b.mi).slice(0,5);
+  box.append(el("div","sec",`🔥 Hot stores near you (last 14 days)`));
+  box.append(el("p","legend","Stores where people recently found penny items. That doesn't mean they still have them. Items sell out or get pulled fast."));
+  if(hs.length){const g=el("div","flist");hs.forEach(h=>{const mine=String(MY.id)===h.id;const f=el("div","frow"+(mine?" mine":""));f.append(el("div",null,`${mine?"📍 ":""}Home Depot #${h.id} · ${h.city}, ${h.st}`),el("span",null,`${h.skus.size} item${h.skus.size===1?"":"s"} · ${h.mi<1?"<1":Math.round(h.mi)} mi`));g.append(f)});box.append(g)}
+  else box.append(el("p","legend",`No stores within ${HOT_MI} miles have finds in the last 14 days yet.`));
+  // 3. about to penny
+  const soon=[];const s2=new Set();
+  for(const x of SIGNALS){if(x.kind!=="soon")continue;const k=x.sku+"_"+x.storeId;if(s2.has(k))continue;const mi=distTo(x.storeId);if(mi<=NEAR_MI&&recent(x.ts,45)){s2.add(k);soon.push({...x,mi})}}
+  soon.sort((a,b)=>a.mi-b.mi);
+  box.append(el("div","sec","⏳ About to penny near you"));
+  if(soon.length){const fl=el("div","flist");soon.slice(0,6).forEach(x=>fl.append(nearRow(x.name||bySku.get(x.sku)?.name||"SKU "+x.sku,x,x.sku,`${x.price!=null?"$"+Number(x.price).toFixed(2)+" · ":""}${x.mi<1?"<1":Math.round(x.mi)} mi`)));box.append(fl)}
+  else box.append(el("p","legend","Nothing reported yet. When you see a yellow tag ending in .03, snap it and tap ⏳ to add it here."));
+  P.append(box);
+}
+function nearRow(name,r,sku,right){
+  const mine=MY&&String(r.storeId)===String(MY.id);
+  const f=el("button","frow link"+(mine?" mine":""));f.type="button";
+  const left=el("div");left.append(el("b",null,name));left.append(el("div","legend",`${mine?"📍 ":""}Home Depot #${r.storeId} · ${r.city}, ${r.st}`));
+  f.append(left,el("span",null,right));
+  f.onclick=()=>{if(items().some(d=>d.sku===sku))openItem(sku);else{bg.classList.add("open");$("preview").style.display="none";showResult({sku})}};
+  return f;
+}
+
+/* signal buttons in the checker */
+function signalBox(sku,name,price){
+  const wrap=el("div","result no");
+  wrap.append(el("p","verdict","Not a penny? Tell others"));
+  if(!db){wrap.append(signInBlurb("Sign in to share this with other users."));return wrap}
+  const msg=el("p","line");
+  const mk=(kind,label)=>{const b=el("button","bigbtn alt",label);b.type="button";b.onclick=async()=>{
+    if(!MY){bg.classList.remove("open");openStores();return}
+    b.disabled=true;msg.className="line";msg.textContent="Saving…";
+    try{
+      const day=new Date().toISOString().slice(0,10);
+      const data={kind,sku,name:String(name||"").slice(0,140),storeId:String(MY.id),city:MY.city,st:MY.st,zip:MY.zip,ts:new Date().toISOString()};
+      if(price!=null&&!isNaN(price))data.price=Math.round(price*100)/100;
+      if(ME)data.by=ME;
+      await db.collection("signals").doc(`${kind}_${sku}_${MY.id}_${day}`).set(data);
+      msg.className="ok";msg.textContent=kind==="soon"?"Saved! It's on the ⏳ About to penny list for people near you.":"Saved! Others will see it isn't a penny at your store.";
+      b.textContent="Saved ✓";
+    }catch(err){b.disabled=false;msg.className="err";msg.textContent=err&&err.code==="invalid_argument"?"Please sign in again, then try once more.":"Couldn't save it. Try again."}
+  };return b};
+  const c=price!=null?Math.round(price*100)%100:null;
+  wrap.append(el("p","line",MY?`Store: #${MY.id} ${MY.city}, ${MY.st}`:"Pick your store first."));
+  const g=el("div","report");
+  g.append(mk("soon",`⏳ About to penny${c===3?" (tag ends in .03)":""}`),mk("notpenny","❌ Not a penny at my store"),msg);
+  wrap.append(g);
+  return wrap;
+}
+
+/* ---------- Item detail (stays on this site) ---------- */
+const STATE_NAMES={AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"Washington DC",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming",PR:"Puerto Rico",GU:"Guam",VI:"Virgin Islands"};
+// tile-grid map of the US: [state,row,col]
+const TILES=[["AK",0,0],["ME",0,10],["VT",1,9],["NH",1,10],["WA",2,0],["ID",2,1],["MT",2,2],["ND",2,3],["MN",2,4],["IL",2,5],["WI",2,6],["MI",2,7],["NY",2,8],["MA",2,9],["RI",2,10],
+["OR",3,0],["NV",3,1],["WY",3,2],["SD",3,3],["IA",3,4],["IN",3,5],["OH",3,6],["PA",3,7],["NJ",3,8],["CT",3,9],
+["CA",4,0],["UT",4,1],["CO",4,2],["NE",4,3],["MO",4,4],["KY",4,5],["WV",4,6],["VA",4,7],["MD",4,8],["DE",4,9],
+["AZ",5,1],["NM",5,2],["KS",5,3],["AR",5,4],["TN",5,5],["NC",5,6],["SC",5,7],["DC",5,8],
+["OK",6,3],["LA",6,4],["MS",6,5],["AL",6,6],["GA",6,7],["HI",7,0],["TX",7,3],["FL",7,7],["PR",7,9]];
+
+function stateCounts(d){
+  const m=new Map();
+  for(const s of (d.allStates&&d.allStates.length?d.allStates:d.states))if(s&&s.st)m.set(String(s.st),(m.get(String(s.st))||0)+(+s.n||0));
+  const user=new Map();for(const r of d.userFinds)if(r.st)user.set(String(r.st),(user.get(String(r.st))||0)+1);
+  return {m,user};
+}
+function openItem(sku,push=true){
+  const d=items().find(x=>x.sku===sku); if(!d)return;
+  if(push&&location.hash!=="#item-"+sku){try{history.pushState(null,"","#item-"+sku)}catch{try{location.hash="item-"+sku}catch{}}}
+  const B=$("itemBody"); B.replaceChildren();
+  const head=el("div","dhead");
+  if(THUMBS.has(d.sku)||d.image){const im=el("img");im.src=THUMBS.has(d.sku)?`thumbs/${d.sku}.webp`:d.image;im.referrerPolicy="no-referrer";im.alt="";im.onerror=()=>im.replaceWith(el("div","icon",ICON[d.cat]));head.append(im)}
+  else head.append(el("div","icon",ICON[d.cat]));
+  const ht=el("div");ht.append(el("div","brand",d.brand));const h2=el("h2",null,d.name);h2.id="itTitle";ht.append(h2);
+  const pr=el("div","price","$0.01");pr.style.marginLeft="0";ht.append(pr,el("div","legend","SKU "+fmtSku(d.sku)));head.append(ht);B.append(head);
+
+  const {m,user}=stateCounts(d);
+  const allSt=new Set([...m.keys(),...user.keys()]);
+  const nStates=Math.max(d.nstates,allSt.size);
+  const st=el("div","stats");
+  [[d.reports+d.userFinds.length,"reports"],[nStates,"states"],[d.age>=999?"—":ageText(d.age),"last seen"]].forEach(([v,l])=>{const s=el("div","stat");s.append(el("b",null,String(v)),el("span",null,l));st.append(s)});
+  B.append(st);
+
+  B.append(el("div","sec","Where it's been found"));
+  const tot=s=>(m.get(s)||0)+(user.get(s)||0);
+  const max=Math.max(1,...[...allSt].map(tot));
+  const map=el("div","usmap");
+  const grid=Array.from({length:8},()=>Array(11).fill(null));
+  TILES.forEach(([s,r,c])=>grid[r][c]=s);
+  grid.flat().forEach(s=>{
+    const t=el("div",s?"tile":""); if(!s){map.append(t);return}
+    t.textContent=s;
+    const n=tot(s);
+    if(n){t.classList.add("on");t.style.background=`color-mix(in srgb, #f96302 ${Math.round(45+55*n/max)}%, #6b2a00)`}
+    if(MY&&MY.st===s)t.classList.add("mine");
+    t.title=(STATE_NAMES[s]||s)+(n?`: ${n} report${n===1?"":"s"}`:": none reported");
+    if(n){t.setAttribute("role","button");t.tabIndex=0;t.onclick=()=>showStateStores(d,s);t.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showStateStores(d,s)}}}
+    map.append(t);
+  });
+  B.append(map);
+  const missing=d.nstates-m.size;
+  B.append(el("div","legend","Tap a state to see its stores. A colored state means someone found it at a penny there, not that every store in that state has it."));
+  B.append(el("div","legend",`Orange = reported there (darker = more reports).${MY?" Outlined = your state.":""}${missing>0?` ${missing} more state${missing===1?" isn't":"s aren't"} broken out by the source yet.`:""}`));
+
+  const sp=el("div");sp.id="stStores";B.append(sp);
+  const rows=[...allSt].map(s=>({s,n:tot(s)})).sort((a,b)=>b.n-a.n);
+  if(rows.length){
+    B.append(el("div","sec","Reports by state"));
+    const bars=el("div","bars");
+    rows.forEach(r=>{const b=el("button","bar");b.type="button";b.onclick=()=>showStateStores(d,r.s);b.append(el("span",null,STATE_NAMES[r.s]||r.s));const tr=el("div","tr");const i=el("i");i.style.width=(100*r.n/max)+"%";tr.append(i);b.append(tr,el("span","n",String(r.n)));bars.append(b)});
+    B.append(bars);
+  }
+
+  const soonL=signalsFor(d.sku,"soon"), notL=signalsFor(d.sku,"notpenny");
+  if(soonL.length||notL.length){
+    B.append(el("div","sec","Store reports"));
+    const fl=el("div","flist");
+    soonL.slice(0,10).forEach(x=>{const f=el("div","frow");const rt=el("span");rt.append(ageText(daysAgo(x.ts))," ",modControls(x));f.append(el("div",null,`⏳ About to penny at #${x.storeId} · ${x.city}, ${x.st}${x.price!=null?" ($"+Number(x.price).toFixed(2)+")":""}`),rt);fl.append(f)});
+    notL.slice(0,10).forEach(x=>{const f=el("div","frow");const rt=el("span");rt.append(ageText(daysAgo(x.ts))," ",modControls(x));f.append(el("div",null,`❌ Not a penny at #${x.storeId} · ${x.city}, ${x.st}`),rt);fl.append(f)});
+    B.append(fl);
+  }
+  B.append(el("div","sec","🧭 Where to look in the store"));
+  B.append(el("p","tip2",TIPS[d.cat]||TIPS.Other));
+  B.append(el("p","legend","These are places shoppers often check, not this item's exact spot. Every store is laid out differently, and scanning in the Home Depot app shows the aisle at your store."));
+  B.append(el("div","sec",`Found by site users (${d.userFinds.length})`));
+  if(d.userFinds.length){
+    const fl=el("div","flist");
+    d.userFinds.slice(0,30).forEach(r=>{const mine=MY&&String(r.storeId)===String(MY.id);const f=el("div","frow"+(mine?" mine":""));const rt=el("span");rt.append(ageText(daysAgo(r.ts))," ",modControls(r));f.append(el("div",null,`${mine?"📍 ":""}Home Depot #${r.storeId} · ${r.city}, ${r.st}`),rt);fl.append(f)});
+    B.append(fl);
+  }else B.append(el("p","legend","Nobody on this site has added a find for this item yet."));
+
+  const act=el("div","dactions");
+  const sb=el("button","btn",isWatched(d.sku)?"★ Watching":"☆ Watch this item");sb.onclick=()=>{toggleWatch(d.sku);sb.textContent=isWatched(d.sku)?"★ Watching":"☆ Watch this item"};act.append(sb);
+  const ck=el("button","btn primary","🔎 Check this item");
+  ck.onclick=()=>{closeItem();bg.classList.add("open");$("preview").style.display="none";showResult({sku:d.sku})};
+  const cp=el("button","btn","Copy SKU");
+  cp.onclick=async()=>{try{await navigator.clipboard.writeText(d.sku);cp.textContent="Copied ✓"}catch{cp.textContent=d.sku}};
+  act.append(ck,cp); B.append(act);
+  $("itemBg").classList.add("open"); $("itemBg").querySelector(".sheet").scrollTop=0;
+  markSeen(d.sku);
+}
+
+async function showStateStores(d,s){
+  const P=$("stStores"); if(!P)return; P.replaceChildren();
+  document.querySelectorAll(".tile.sel,.bar.sel").forEach(x=>x.classList.remove("sel"));
+  document.querySelectorAll(".usmap .tile").forEach(t=>{if(t.textContent===s)t.classList.add("sel")});
+  document.querySelectorAll(".bars .bar").forEach(b=>{if(b.firstChild&&b.firstChild.textContent===(STATE_NAMES[s]||s))b.classList.add("sel")});
+  const name=STATE_NAMES[s]||s;
+  const box=el("div","spanel"); box.append(el("h3",null,`🏬 Stores in ${name}`));
+  const conf=new Map(); d.userFinds.filter(r=>r.st===s).forEach(r=>{const k=String(r.storeId);const c=conf.get(k);conf.set(k,{...(c&&String(c.ts)>String(r.ts)?c:r),count:(c?c.count:0)+1})});
+  const soon=new Set(signalsFor(d.sku,"soon").filter(x=>x.st===s).map(x=>String(x.storeId)));
+  const notp=new Set(signalsFor(d.sku,"notpenny").filter(x=>x.st===s).map(x=>String(x.storeId)));
+  const {m}=stateCounts(d); const cn=m.get(s)||0;
+  box.append(el("p","legend",`✅ found here by a site user · ⏳ about to penny · ❌ not a penny there.${cn?` ${cn} community report${cn===1?"":"s"} from ${name} only ${cn===1?"says":"say"} the state, so stores without a mark haven't been checked yet.`:""}`));
+  box.append(el("div","warn","⚠️ Not every store listed here will have this item at a penny. Only stores marked ✅ had it confirmed by someone on this site. At the other stores it may be full price, sold out, or already pulled from the shelf. Scan it in the Home Depot app before you make a trip."));
+  const list=el("div","flist"); list.append(el("p","legend","Loading stores…")); box.append(list);
+  P.append(box); box.scrollIntoView({behavior:"smooth",block:"nearest"});
+  if(!(await ensureStores())){list.replaceChildren(el("p","err","Couldn't load the store list."));return}
+  const me=myCoords();
+  const rank=id=>conf.has(id)?0:soon.has(id)?1:notp.has(id)?3:2;
+  const stores=STORES.filter(x=>x[3]===s).map(x=>({id:String(x[0]),zip:x[1],city:x[2],mi:me?miles(me[0],me[1],x[4],x[5]):null}))
+    .sort((a,b)=>rank(a.id)-rank(b.id)||(me?a.mi-b.mi:a.city.localeCompare(b.city)));
+  if(!stores.length){list.replaceChildren(el("p","legend",`No Home Depot stores found in ${name}.`));return}
+  const show=n=>{list.replaceChildren();stores.slice(0,n).forEach(x=>{
+    const mine=MY&&x.id===String(MY.id);const c=conf.get(x.id);
+    const mark=c?"✅ ":soon.has(x.id)?"⏳ ":notp.has(x.id)?"❌ ":mine?"📍 ":"";
+    const f=el("div","frow"+(mine?" mine":"")+(c?" found":""));
+    const right=c?`${c.count>1?c.count+" finds · ":""}found ${ageText(daysAgo(c.ts)).toLowerCase()}`:soon.has(x.id)?"about to penny":notp.has(x.id)?"not a penny":x.mi!=null?Math.round(x.mi)+" mi":"";
+    f.append(el("div",null,`${mark}Home Depot #${x.id} · ${x.city} ${x.zip}`),el("span",null,right));list.append(f)});
+    if(stores.length>n){const mb=el("button","btn",`Show all ${stores.length} stores`);mb.onclick=()=>show(stores.length);list.append(mb)}};
+  show(12);
+  if(!me)box.append(el("p","legend","Pick your store at the top of the site to sort these by distance."));
+}
+function closeItem(){
+  $("itemBg").classList.remove("open");
+  if(location.hash.startsWith("#item-")){try{history.pushState(null,"",location.pathname+location.search)}catch{try{location.hash=""}catch{}}}
+}
+$("closeItem").onclick=closeItem;
+$("itemBg").addEventListener("click",e=>{if(e.target===$("itemBg"))closeItem()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("itemBg").classList.contains("open"))closeItem()});
+$("grid").addEventListener("click",e=>{if(e.target.closest("button"))return;const c=e.target.closest("[data-open]");if(c)openItem(c.dataset.open)});
+$("grid").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-open]")){e.preventDefault();openItem(e.target.dataset.open)}});
+function showView(v){
+  $("tipsView").hidden=v!=="tips"; $("dealsView").hidden=v!=="deals"; $("listView").hidden=v!=="list"; $("controlsBar").hidden=v!=="list";
+  [["tabList","list"],["tabDeals","deals"],["tabTips","tips"]].forEach(([id,k])=>{if(k===v)$(id).setAttribute("aria-current","page");else $(id).removeAttribute("aria-current")});
+  if(v==="deals")renderDeals();
+}
+function route(){
+  if(location.hash==="#tips"||location.hash==="#deals"){showView(location.hash.slice(1));$("itemBg").classList.remove("open");scrollTo(0,0);return}
+  showView("list");
+  const m=location.hash.match(/^#item-(\d{6,10})$/);if(m)openItem(m[1],false);else $("itemBg").classList.remove("open");
+}
+/* deal calculator */
+function calc(){
+  const o=parseFloat(String($("calcOrig").value).replace(/[^0-9.]/g,"")), n=parseFloat(String($("calcNow").value).replace(/[^0-9.]/g,""));
+  const out=$("calcOut"); out.className="calcout";
+  if(!(o>0)||!(n>=0)){out.textContent="Enter both prices to see the discount.";return}
+  if(n>o){out.textContent="The tag price is higher than the original. Double-check the numbers.";return}
+  const pct=Math.round(100*(1-n/o)), save=(o-n).toFixed(2), c=Math.round(n*100)%100;
+  let verdict, cls;
+  if(Math.round(n*100)===1){verdict="🪙 That's a penny item!";cls="great"}
+  else if(pct>=75){verdict="🔥 Great deal. About as low as clearance goes before a penny.";cls="great"}
+  else if(pct>=50){verdict="👍 Good deal. Strong clearance price.";cls="good"}
+  else if(pct>=25){verdict="🙂 Okay deal. It may drop further.";cls="ok"}
+  else{verdict="😐 Small discount. Check the app or wait for the next markdown.";cls="meh"}
+  const ending={6:" Ends in .06: first markdown, likely to drop more.",4:" Ends in .04: a middle markdown.",3:" Ends in .03: often the last markdown before a penny. Scan it in the app.",2:" Ends in .02: a late markdown."}[c]||"";
+  out.classList.add(cls);
+  out.replaceChildren(el("b",null,`${pct}% off · you save $${save}`),el("div",null,verdict+ending));
+}
+["calcOrig","calcNow"].forEach(id=>$(id).addEventListener("input",calc));
+addEventListener("hashchange",route); addEventListener("popstate",route);
+
+
+/* ---------- Deals near me ---------- */
+const DEAL_MI=30;
+function parseDay(s){const [y,m,d]=String(s).split("-").map(Number);return new Date(y,m-1,d)}
+function daysUntil(s){const t=new Date();t.setHours(0,0,0,0);return Math.round((parseDay(s)-t)/864e5)}
+function fmtDate(s){const d=parseDay(s);return isNaN(d)?String(s):d.toLocaleDateString([], {weekday:"short",month:"short",day:"numeric",year:d.getFullYear()!==new Date().getFullYear()?"numeric":undefined})}
+function endsText(s){const n=daysUntil(s);return n<0?"ended":n===0?"ends today":n===1?"ends tomorrow":`ends in ${n} days`}
+function meterColor(p){const t=Math.max(0,Math.min(1,(p-20)/75));const hue=50+t*90;return `hsl(${hue} ${85-t*20}% ${48-t*10}%)`}
+function meter(p){
+  const m=el("div","meter");m.setAttribute("role","meter");m.setAttribute("aria-valuemin","0");m.setAttribute("aria-valuemax","100");m.setAttribute("aria-valuenow",String(p));m.setAttribute("aria-label",`${p}% off`);
+  const f=el("i");f.style.width=Math.max(4,p)+"%";f.style.background=meterColor(p);m.append(f);return m;
+}
+function dealLabel(p){return p>=99?"Penny!":p>=75?"Amazing deal":p>=50?"Great deal":p>=30?"Good deal":"Okay deal"}
+async function renderDeals(){
+  const L=$("dealsList"); if(!L||$("dealsView").hidden)return;
+  L.replaceChildren();
+  if(!MY){const p=el("div","spanel");p.append(el("p","line","Pick your store to see deals within 30 miles."));const b=el("button","btn primary","Choose store");b.onclick=openStores;p.append(b);L.append(p);return}
+  if(!STORE_IDX){L.append(el("p","legend","Loading deals…"));if(await ensureStores())renderDeals();return}
+  const now=Date.now(), all=items(), bySku=new Map(all.map(d=>[d.sku,d]));
+  const rows=[];const seen=new Set();
+  for(const x of SIGNALS){ if(x.kind!=="deal")continue;
+    const age=now-new Date(x.ts).getTime(); if(age>21*864e5)continue;
+    const mi=distTo(x.storeId); if(!(mi<=DEAL_MI))continue;
+    const p=+x.price, o=+x.orig; if(!(o>0)||!(p>=0)||p>=o)continue;
+    const k=x.sku+"_"+x.storeId; if(seen.has(k))continue; seen.add(k);
+    rows.push({sku:x.sku,name:x.name||bySku.get(x.sku)?.name||"SKU "+x.sku,price:p,orig:o,pct:Math.round(100*(1-p/o)),mi,ts:x.ts,storeId:x.storeId,city:x.city,st:x.st,doc:x});
+  }
+  for(const r of REPORTS){
+    const age=now-new Date(r.ts).getTime(); if(age>21*864e5)continue;
+    const mi=distTo(r.storeId); if(!(mi<=DEAL_MI))continue;
+    const k=r.sku+"_"+r.storeId+"_p"; if(seen.has(k))continue; seen.add(k);
+    rows.push({sku:r.sku,name:bySku.get(r.sku)?.name||r.name||"SKU "+r.sku,price:0.01,orig:null,pct:100,mi,ts:r.ts,storeId:r.storeId,city:r.city,st:r.st,penny:true,doc:r});
+  }
+  // penny items reported in any state that has a Home Depot within 30 miles of your store
+  const me=myCoords(); const nearStates=new Set();
+  if(me)for(const s of STORES)if(miles(me[0],me[1],s[4],s[5])<=DEAL_MI)nearStates.add(s[3]);
+  for(const d of all){ if(!d.onList||d.age>14)continue;
+    const hitSt=(d.allStates&&d.allStates.length?d.allStates:d.states).map(s=>s.st).filter(st=>nearStates.has(st));
+    if(!hitSt.length||rows.some(r=>r.sku===d.sku))continue;
+    rows.push({sku:d.sku,name:d.name,price:0.01,orig:null,pct:100,mi:null,ts:new Date(Date.now()-d.age*864e5).toISOString(),penny:true,stateOnly:hitSt.join(", ")});
+  }
+  // current sale prices found on the web by the hourly update (apply chain-wide)
+  const todayStr=new Date().toLocaleDateString("en-CA");
+  for(const x of WEBDEALS){const p=+x.price,o=+x.orig;if(x.ends&&String(x.ends)<todayStr)continue;rows.push({ends:/^\d{4}-\d{2}-\d{2}$/.test(String(x.ends||""))?String(x.ends):"",verified:!!x.verified,sku:digits(x.sku)||"",name:String(x.name),price:p,orig:o,pct:Math.round(100*(1-p/o)),mi:null,ts:x.date||"",web:true,source:String(x.source||""),note:String(x.note||""),thumb:/^w\d+$/.test(String(x.thumb||""))?String(x.thumb):""})}
+  const min=+$("dealMin").value, sort=$("dealSort").value;
+  const typ=$("dealType").value;
+  const R=rows.filter(r=>r.pct>=min&&(!typ||(typ==="penny"?r.penny:!r.penny))).sort(sort==="dist"?(a,b)=>(a.mi??999)-(b.mi??999):sort==="new"?(a,b)=>String(b.ts).localeCompare(String(a.ts)):(a,b)=>b.pct-a.pct||a.mi-b.mi);
+  $("dealsLead").firstChild.textContent=`Clearance deals and penny finds people reported within 30 miles of Home Depot #${MY.id} ${MY.city}. The meter shows how good each deal is: `;
+  if(!R.length){L.append(el("div","spanel",rows.length?"No deals match that filter.":"No deals near you yet. Sale prices from the web are added at the top of each hour. You can also check an item and tap 💰 Share this deal."));return}
+  R.forEach(r=>{
+    const c=el("button","deal");c.type="button";
+    if(r.sku&&THUMBS.has(r.sku)){const im=el("img","thumb");im.src=`thumbs/${r.sku}.webp`;im.alt="";c.append(im)}
+    else if(r.thumb&&DEAL_THUMBS.has(r.thumb)){const im=el("img","thumb");im.src=`thumbs/${r.thumb}.webp`;im.alt="";c.append(im)}
+    else c.append(el("div","icon",r.penny?"🪙":r.web?"🌐":"🏷️"));
+    const mid=el("div","dmid");
+    mid.append(el("div","name",r.name));
+    const mine=String(MY.id)===String(r.storeId);
+    let where;
+    if(r.web)where=`🌐 Home Depot sale price${r.note==="online"?" · online":""}${r.verified?" · ✔ checked on homedepot.com":r.source?" · via "+r.source:""}${r.ends?" · ⏰ "+endsText(r.ends):""}`;
+    else if(r.stateOnly)where=`🌎 Reported as a penny in ${r.stateOnly} (store not known) · ${ageText(daysAgo(r.ts)).toLowerCase()}`;
+    else where=`${mine?"📍 ":""}Home Depot #${r.storeId} · ${r.city}, ${r.st} · ${r.mi<1?"<1":Math.round(r.mi)} mi · ${ageText(daysAgo(r.ts)).toLowerCase()}`;
+    mid.append(el("div","legend",where));
+    const ml=el("div","mrow");ml.append(meter(r.pct));const lb=el("span","mlabel",`${r.pct}% off · ${dealLabel(r.pct)}`);lb.style.color=meterColor(r.pct);ml.append(lb);mid.append(ml);
+    c.append(mid);
+    const pr=el("div","dprice");pr.append(el("b",null,"$"+r.price.toFixed(2)));if(r.orig)pr.append(el("s",null,"$"+r.orig.toFixed(2)));c.append(pr);
+    c.onclick=()=>openDeal(r);
+    L.append(c);
+  });
+}
+$("watchChip").onclick=()=>{$("src").value="watch";render();scrollTo({top:$("controlsBar").offsetTop,behavior:"smooth"})};
+["dealType","dealSort","dealMin"].forEach(id=>$(id).addEventListener("input",renderDeals));
+
+/* share a deal from the checker */
+function dealBox(sku,name,price,orig){
+  const wrap=el("div","result no");
+  wrap.append(el("p","verdict","💰 Share this deal"));
+  if(!db){wrap.append(signInBlurb("Sign in to share deals with others."));return wrap}
+  const f=el("form","report");
+  const row=el("div","calc");
+  const lp=el("label",null,"Tag price ");const ip=el("input");ip.inputMode="decimal";ip.placeholder="e.g. 12.03";if(price!=null)ip.value=price.toFixed(2);lp.append(ip);
+  const lo=el("label",null,"Original price ");const io=el("input");io.inputMode="decimal";io.placeholder="e.g. 49.97";if(orig!=null)io.value=orig.toFixed(2);lo.append(io);
+  const prev=el("div","mrow");
+  row.append(lp,lo,prev);
+  const upd=()=>{prev.replaceChildren();const p=parseFloat(ip.value),o=parseFloat(io.value);if(o>0&&p>=0&&p<o){const pc=Math.round(100*(1-p/o));prev.append(meter(pc));const s=el("span","mlabel",`${pc}% off · ${dealLabel(pc)}`);s.style.color=meterColor(pc);prev.append(s)}};
+  ip.oninput=io.oninput=upd; upd();
+  const btn=el("button","bigbtn",MY?"💰 Share this deal":"Choose your store first");btn.type="submit";
+  const msg=el("p","line");
+  f.append(row,el("p","line",MY?`Store: #${MY.id} ${MY.city}, ${MY.st}`:"Pick your store first."),btn,msg);
+  f.addEventListener("submit",async e=>{
+    e.preventDefault();
+    if(!MY){bg.classList.remove("open");openStores();return}
+    const p=parseFloat(ip.value),o=parseFloat(io.value);
+    if(!(o>0)||!(p>=0)||p>=o){msg.className="err";msg.textContent="Enter the tag price and a higher original price.";return}
+    btn.disabled=true;msg.className="line";msg.textContent="Sharing…";
+    try{
+      const day=new Date().toISOString().slice(0,10);
+      await db.collection("signals").doc(`deal_${sku}_${MY.id}_${day}`).set({kind:"deal",sku,name:String(name||"").slice(0,140),price:Math.round(p*100)/100,orig:Math.round(o*100)/100,storeId:String(MY.id),city:MY.city,st:MY.st,zip:MY.zip,ts:new Date().toISOString(),...(ME?{by:ME}:{})});
+      msg.className="ok";msg.textContent="Shared! It's on the 🏷️ Deals near me tab for people within 30 miles.";btn.textContent="Shared ✓";
+    }catch(err){btn.disabled=false;msg.className="err";msg.textContent=err&&err.code==="invalid_argument"?"Please sign in again, then try once more.":"Couldn't share it. Try again."}
+  });
+  wrap.append(f);return wrap;
+}
+
+
+/* ---------- Deal detail: which store is it at ---------- */
+function openDeal(r){
+  const B=$("dealBody"); B.replaceChildren();
+  const head=el("div","dhead");
+  const tk=r.sku&&THUMBS.has(r.sku)?`thumbs/${r.sku}.webp`:(r.thumb&&DEAL_THUMBS.has(r.thumb)?`thumbs/${r.thumb}.webp`:null);
+  if(tk){const im=el("img");im.src=tk;im.alt="";head.append(im)}else head.append(el("div","icon",r.penny?"🪙":r.web?"🌐":"🏷️"));
+  const ht=el("div");const h2=el("h2",null,r.name);h2.id="dlTitle";ht.append(h2);
+  const pr=el("div","dprice");pr.style.textAlign="left";pr.append(el("b",null,"$"+r.price.toFixed(2)));if(r.orig)pr.append(el("s",null," $"+r.orig.toFixed(2)));ht.append(pr);
+  const ml=el("div","mrow");ml.append(meter(r.pct));const lb=el("span","mlabel",`${r.pct}% off · ${dealLabel(r.pct)}`);lb.style.color=meterColor(r.pct);ml.append(lb);ht.append(ml);
+  head.append(ht);B.append(head);
+
+  B.append(el("div","sec","🏬 Which store"));
+  const box=el("div","spanel");
+  if(r.storeId){
+    // a deal or penny find reported at a specific store
+    const mine=MY&&String(r.storeId)===String(MY.id);
+    box.append(el("h3",null,`${mine?"📍 ":"✅ "}Home Depot #${r.storeId} · ${r.city}, ${r.st}`));
+    const zip=STORE_IDX&&STORE_IDX.get(String(r.storeId));
+    box.append(el("p","legend",`${zip?"ZIP "+zip[1]+" · ":""}${r.mi!=null&&isFinite(r.mi)?(r.mi<1?"less than 1":Math.round(r.mi))+" miles from your store · ":""}reported ${ageText(daysAgo(r.ts)).toLowerCase()}${mine?" · this is your store":""}`));
+    // other nearby stores with the same item reported
+    const others=[...SIGNALS.filter(x=>x.kind==="deal"&&x.sku===r.sku),...REPORTS.filter(x=>x.sku===r.sku)]
+      .filter(x=>String(x.storeId)!==String(r.storeId)&&distTo(x.storeId)<=DEAL_MI);
+    const uniq=[...new Map(others.map(x=>[String(x.storeId),x])).values()];
+    if(uniq.length){box.append(el("div","sec","Also reported near you at"));const fl=el("div","flist");uniq.forEach(x=>{const f=el("div","frow");f.append(el("div",null,`Home Depot #${x.storeId} · ${x.city}, ${x.st}`),el("span",null,`${Math.round(distTo(x.storeId))} mi`));fl.append(f)});box.append(fl)}
+    box.append(el("div","expire",r.penny?"⏰ No end date. Penny items get pulled when staff find them, so they can disappear any time.":"⏰ No end date. Clearance prices last until it sells out or drops again."));
+    box.append(el("p","legend","It was there when someone reported it. It may have sold out or changed price since, so scan it in the Home Depot app before you go."));
+    if(r.doc){const m=modControls(r.doc);if(m.childNodes.length){const p=el("p","line");p.append("Is this report wrong? ",m);box.append(p)}}
+  }else if(r.stateOnly){
+    box.append(el("h3",null,`🌎 Reported as a penny in ${r.stateOnly}`));
+    box.append(el("div","expire","⏰ No end date. Penny items get pulled when staff find them, so they can disappear any time."));
+    box.append(el("p","legend","The community report only says the state, not the store. Not every store in that state will have it. Tap below to see the state map and any stores where people on this site found it."));
+    const b=el("button","btn primary","See where it's been found");b.onclick=()=>{closeDeal();openItem(r.sku)};box.append(b);
+  }else if(r.web){
+    box.append(el("h3",null,"🌐 Home Depot sale price, not one store"));
+    const ex=el("div","expire"+(r.ends&&daysUntil(r.ends)<=1?" soon":""));
+    ex.textContent=r.ends?`⏰ Deal ends ${fmtDate(r.ends)} (${endsText(r.ends)})`:"⏰ End date not listed";
+    box.append(ex);
+    box.append(el("p","line",r.verified?`Price and end date checked on homedepot.com on ${fmtDate(r.ts)}.${r.note==="online"?" Home Depot lists this one as an online deal, so it may not be in stores.":""} Prices can be a little different by store, and it's a sale price, not a find at one store.`:`This price comes from ${r.source||"a deal article"}${r.ts?" ("+r.ts+")":""}. It's a Home Depot sale price, not a find at a single store.`));
+    if(MY){
+      box.append(el("div","sec","Check these stores near you"));
+      const me=myCoords(); const near=me?STORES.map(s=>({id:String(s[0]),city:s[2],st:s[3],mi:miles(me[0],me[1],s[4],s[5])})).filter(s=>s.mi<=DEAL_MI).sort((a,b)=>a.mi-b.mi).slice(0,5):[];
+      const fl=el("div","flist");near.forEach(s=>{const mine=String(MY.id)===s.id;const f=el("div","frow"+(mine?" mine":""));f.append(el("div",null,`${mine?"📍 ":""}Home Depot #${s.id} · ${s.city}, ${s.st}`),el("span",null,s.mi<1?"<1 mi":Math.round(s.mi)+" mi"));fl.append(f)});box.append(fl);
+      box.append(el("p","legend","These are the closest stores, not confirmed to have it. Open the item in the Home Depot app with your store selected to see if it's in stock there."));
+    }
+  }
+  B.append(box);
+  if(r.sku&&items().some(d=>d.sku===r.sku)&&!r.stateOnly){const b=el("button","btn","See the item's page");b.onclick=()=>{closeDeal();openItem(r.sku)};const a=el("div","dactions");a.append(b);B.append(a)}
+  $("dealBg").classList.add("open");$("dealBg").querySelector(".sheet").scrollTop=0;
+}
+function closeDeal(){$("dealBg").classList.remove("open")}
+$("closeDeal").onclick=closeDeal;
+$("dealBg").addEventListener("click",e=>{if(e.target===$("dealBg"))closeDeal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDeal()});
+
+
+/* ---------- People: who is viewing (for watch list, flags, top finders) ---------- */
+let USERAPI=null, ME=null, IS_OWNER=false;
+let RAW_REPORTS=[], RAW_SIGNALS=[], FLAGS=[];
+
+/* ---------- Moderation: flag / delete bad reports ---------- */
+function flagCount(col,id){return FLAGS.filter(f=>f.col===col&&f.id===id).length}
+function iFlagged(col,id){return !!ME&&FLAGS.some(f=>f.col===col&&f.id===id&&f.by===ME)}
+function isHidden(x){return !IS_OWNER&&flagCount(x._col,x._id)>=2}
+function applyFlags(){
+  REPORTS=RAW_REPORTS.filter(x=>!isHidden(x));
+  SIGNALS=RAW_SIGNALS.filter(x=>!isHidden(x));
+  setSub();render();renderDeals();renderAdmin();
+}
+async function flagDoc(col,id,btn){
+  if(!db||!ME||!id)return;
+  btn.disabled=true;
+  try{await db.collection("flags").doc(`${col}_${id}_${ME}`).set({col,id,by:ME,ts:new Date().toISOString()});btn.textContent="🚩 Flagged";}
+  catch{btn.disabled=false;btn.textContent="Couldn't flag";}
+}
+async function deleteDoc(col,id,btn){
+  if(!db||!id)return;
+  if(btn.dataset.sure!=="1"){btn.dataset.sure="1";btn.textContent="Tap again to delete";setTimeout(()=>{if(btn.isConnected){btn.dataset.sure="";btn.textContent="🗑 Delete"}},4000);return}
+  btn.disabled=true;
+  try{
+    await db.collection(col).doc(id).delete();
+    for(const f of FLAGS.filter(f=>f.col===col&&f.id===id)){try{await db.collection("flags").doc(f._id).delete()}catch{}}
+    btn.textContent="Deleted";
+  }catch{btn.disabled=false;btn.textContent="Couldn't delete";}
+}
+async function clearFlags(col,id,btn){
+  btn.disabled=true;
+  for(const f of FLAGS.filter(f=>f.col===col&&f.id===id)){try{await db.collection("flags").doc(f._id).delete()}catch{}}
+  btn.textContent="Kept ✓";
+}
+// small 🚩 / 🗑 controls for one report
+function modControls(x){
+  const w=el("span","mod");
+  if(!db||!x||!x._id)return w;
+  const mineDoc=ME&&x.by===ME;
+  if(ME&&!mineDoc){
+    const f=el("button","mini",iFlagged(x._col,x._id)?"🚩 Flagged":"🚩 Wrong?");f.type="button";f.title="Flag this report as wrong or fake";
+    if(iFlagged(x._col,x._id))f.disabled=true;
+    f.onclick=e=>{e.stopPropagation();flagDoc(x._col,x._id,f)};w.append(f);
+  }
+  if(IS_OWNER||mineDoc){const d=el("button","mini danger","🗑 Delete");d.type="button";d.onclick=e=>{e.stopPropagation();deleteDoc(x._col,x._id,d)};w.append(d)}
+  const n=flagCount(x._col,x._id); if(n&&IS_OWNER)w.prepend(el("span","flagn",`${n} flag${n===1?"":"s"}`));
+  return w;
+}
+// owner-only queue of flagged reports
+function renderAdmin(){
+  const P=$("adminPanel"); if(!P)return; P.replaceChildren();
+  if(!IS_OWNER)return;
+  const groups=new Map();
+  for(const f of FLAGS){const k=f.col+"|"+f.id;groups.set(k,(groups.get(k)||0)+1)}
+  if(!groups.size)return;
+  const all=[...RAW_REPORTS,...RAW_SIGNALS];
+  const box=el("div","spanel admin");
+  box.append(el("h3",null,`🚩 Flagged reports (${groups.size}) · only you see this`));
+  box.append(el("p","legend","People marked these as wrong or fake. Reports with 2 or more flags are hidden from everyone else. Delete them, or keep them to clear the flags."));
+  const fl=el("div","flist");
+  for(const [k,n] of groups){
+    const [col,id]=k.split("|"); const x=all.find(r=>r._col===col&&r._id===id);
+    const row=el("div","frow");
+    const kind=!x?"Already deleted":col==="reports"?"Penny find":x.kind==="deal"?`Deal $${(+x.price).toFixed(2)}`:x.kind==="soon"?"About to penny":"Not a penny";
+    row.append(el("div",null,`${kind}${x?` · ${x.name||"SKU "+x.sku} · #${x.storeId} ${x.city}, ${x.st}`:""} · ${n} flag${n===1?"":"s"}`));
+    const acts=el("span","mod");
+    if(x){const d=el("button","mini danger","🗑 Delete");d.onclick=()=>deleteDoc(col,id,d);acts.append(d)}
+    const kb=el("button","mini",x?"Keep":"Clear");kb.onclick=()=>clearFlags(col,id,kb);acts.append(kb);
+    row.append(acts);fl.append(row);
+  }
+  box.append(fl);P.append(box);
+}
+
+/* ---------- Watch list (private to each person) ---------- */
+let WATCH={skus:[],seen:{}}, watchDoc=null, watchSaving=false;
+function isWatched(sku){return WATCH.skus.includes(sku)}
+function activityFor(sku){return [...REPORTS.filter(r=>r.sku===sku),...SIGNALS.filter(x=>x.sku===sku&&x.kind!=="notpenny")]}
+function newCount(sku){const s=WATCH.seen[sku]||"";return activityFor(sku).filter(x=>String(x.ts)>s&&x.by!==ME).length}
+async function saveWatch(){
+  store_.set("watch",WATCH);
+  if(watchDoc&&!watchSaving){watchSaving=true;try{await watchDoc.set({skus:WATCH.skus.slice(0,200),seen:WATCH.seen})}catch{}watchSaving=false}
+}
+function toggleWatch(sku){
+  if(isWatched(sku)){WATCH.skus=WATCH.skus.filter(s=>s!==sku);delete WATCH.seen[sku]}
+  else{WATCH.skus=[sku,...WATCH.skus];WATCH.seen[sku]=new Date().toISOString()}
+  saveWatch();render();
+}
+function markSeen(sku){if(isWatched(sku)&&newCount(sku)){WATCH.seen[sku]=new Date().toISOString();saveWatch();render()}}
+function watchSummary(){
+  const b=$("watchChip"); if(!b)return;
+  const n=WATCH.skus.reduce((t,s)=>t+(newCount(s)?1:0),0);
+  b.hidden=!WATCH.skus.length;
+  b.textContent=n?`⭐ ${n} watched item${n===1?" has":"s have"} new reports`:`⭐ Watch list (${WATCH.skus.length})`;
+  b.classList.toggle("hot",!!n);
+}
+$("grid").addEventListener("click",e=>{const b=e.target.closest("button[data-star]");if(b){e.stopPropagation();toggleWatch(b.dataset.star)}},true);
+(function(){const w=store_.get("watch");if(w&&Array.isArray(w.skus))WATCH={skus:w.skus.filter(s=>/^\d{6,10}$/.test(s)),seen:w.seen&&typeof w.seen==="object"?w.seen:{}}})();
+
+/* ---------- Top finders ---------- */
+async function renderLeaders(){
+  const P=$("leaders"); if(!P)return;
+  const since=Date.now()-30*864e5, pts=new Map();
+  for(const r of REPORTS){if(!r.by||new Date(r.ts).getTime()<since)continue;const p=pts.get(r.by)||{finds:0,other:0};p.finds++;pts.set(r.by,p)}
+  for(const x of SIGNALS){if(!x.by||new Date(x.ts).getTime()<since)continue;const p=pts.get(x.by)||{finds:0,other:0};p.other++;pts.set(x.by,p)}
+  const top=[...pts].map(([id,p])=>({id,...p,score:p.finds*3+p.other})).sort((a,b)=>b.score-a.score).slice(0,5);
+  P.replaceChildren();
+  const box=el("div","spanel");box.append(el("h3",null,"🏆 Top finders this month"));
+  if(!top.length){box.append(el("p","legend","No one yet. Add a penny find, deal, or ⏳ report to get on the board. Penny finds count 3 points, other reports 1."));P.append(box);return}
+  let names={};try{if(USERAPI)names=await USERAPI.profiles(top.map(t=>t.id))}catch{}
+  const fl=el("div","flist");
+  top.forEach((t,i)=>{const me=t.id===ME;const f=el("div","frow"+(me?" mine":""));
+    const left=el("div","lead");
+    if(names[t.id]&&names[t.id].avatarUrl){const im=el("img","av");im.src=names[t.id].avatarUrl;im.alt="";left.append(im)}
+    left.append(el("span",null,`${["🥇","🥈","🥉","4.","5."][i]} ${me?"You":(names[t.id]&&names[t.id].name)||"Someone"}`));
+    f.append(left,el("span",null,`${t.finds} penny find${t.finds===1?"":"s"} · ${t.other} other · ${t.score} pts`));fl.append(f)});
+  box.append(fl);box.append(el("p","legend","Penny finds count 3 points, deals and other reports 1. Last 30 days."));
+  P.append(box);
+}
+
+/* ---------- Add to home screen ---------- */
+$("addHome").onclick=()=>{$("homeBg").classList.add("open")};
+$("closeHome").onclick=()=>$("homeBg").classList.remove("open");
+$("homeBg").addEventListener("click",e=>{if(e.target===$("homeBg"))$("homeBg").classList.remove("open")});
+
+/* ---------- Countdown to next hourly update ---------- */
+function tick(){
+  const now=new Date(), hourStart=new Date(now); hourStart.setMinutes(0,0,0);
+  const next=new Date(hourStart.getTime()+36e5);
+  const updated=LIST.updatedAt?new Date(LIST.updatedAt):null;
+  const sinceTop=now-hourStart;
+  // In the first 10 minutes of the hour, if this hour's update hasn't landed yet, it's running
+  if(LIVE&&sinceTop<10*6e4&&(!updated||isNaN(updated)||updated<hourStart)){
+    $("countdown").firstChild.textContent="⏱ ";$("cd").textContent="Updating now…";return;
+  }
+  const s=Math.max(0,Math.floor((next-now)/1000));
+  $("countdown").firstChild.textContent="⏱ Next update in ";
+  $("cd").textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+}
+tick(); setInterval(tick,1000);
+
+/* ---------- Start ---------- */
+showMyStore(); setSub(); render(); route();
+/* ================================================================
+   Backend: Supabase (data + email sign-in). Settings live in config.js.
+   ================================================================ */
+const CFG = window.PENNY_CONFIG || {};
+const SB = (window.supabase && CFG.supabaseUrl && !/YOUR_/.test(CFG.supabaseUrl))
+  ? window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, { auth: { persistSession: true, detectSessionInUrl: true } })
+  : null;
+let PROFILES = new Map();   // user_id -> display name
+
+function sbErr(error) {
+  const e = new Error(error && error.message || "error");
+  if (error && /daily limit/i.test(error.message)) e.code = "quota_exceeded";
+  else if (error && (error.code === "42501" || /row-level security|JWT|not authenticated/i.test(error.message))) e.code = "invalid_argument";
+  else if (error && error.code === "23505") e.code = "duplicate";
+  return e;
+}
+const REPORT_FIELDS = d => ({ sku: d.sku, name: d.name || null, store_id: String(d.storeId), city: d.city, st: d.st, zip: d.zip });
+
+// Small write layer with the same shape the page already uses: db.collection(x).doc(id).set()/delete()
+function makeDb() {
+  return {
+    collection: col => ({
+      doc: id => ({
+        async set(d) {
+          let q;
+          if (col === "reports") q = SB.from("reports").upsert(REPORT_FIELDS(d), { onConflict: "user_id,sku,store_id,day", ignoreDuplicates: true });
+          else if (col === "signals") q = SB.from("signals").upsert({ ...REPORT_FIELDS(d), kind: d.kind, price: d.price ?? null, orig: d.orig ?? null }, { onConflict: "user_id,kind,sku,store_id,day", ignoreDuplicates: true });
+          else if (col === "flags") q = SB.from("flags").upsert({ target_table: d.col, target_id: d.id }, { onConflict: "user_id,target_table,target_id", ignoreDuplicates: true });
+          else throw new Error("unknown collection " + col);
+          const { error } = await q; if (error && error.code !== "23505") throw sbErr(error);
+          refreshSoon();
+        },
+        async delete() {
+          const table = col === "flags" ? "flags" : col;
+          const { error } = await SB.from(table).delete().eq("id", id); if (error) throw sbErr(error);
+          refreshSoon();
+        },
+      }),
+    }),
+  };
+}
+
+// ---- loading data ----
+async function loadList() {
+  const [{ data: items, error }, { data: meta }] = await Promise.all([
+    SB.from("penny_items").select("sku,name,brand,cat,last_seen,reports,nstates,states,image").order("last_seen", { ascending: false }).limit(400),
+    SB.from("meta").select("key,value").in("key", ["list", "deals"]),
+  ]);
+  const m = Object.fromEntries((meta || []).map(r => [r.key, r.value]));
+  if (!error && items && items.length) {
+    LIST = { updatedAt: m.list && m.list.updatedAt, source: "PennyCentral",
+      items: items.map(r => ({ sku: r.sku, name: r.name, brand: r.brand, cat: r.cat, lastSeen: r.last_seen, reports: r.reports, nstates: r.nstates, states: r.states || [], image: r.image })) };
+    LIVE = true;
+  }
+  if (m.deals && Array.isArray(m.deals.deals)) WEBDEALS = m.deals.deals.filter(x => x && x.name && +x.orig > 0 && +x.price >= 0 && +x.price < +x.orig);
+  setSub(); render(); renderDeals(); tick();
+}
+async function loadFinds() {
+  const since = new Date(Date.now() - 45 * 864e5).toISOString();
+  const [r, s] = await Promise.all([
+    SB.from("reports").select("id,user_id,sku,name,store_id,city,st,zip,created_at").gte("created_at", since).order("created_at", { ascending: false }).limit(500),
+    SB.from("signals").select("id,user_id,kind,sku,name,price,orig,store_id,city,st,zip,created_at").gte("created_at", since).order("created_at", { ascending: false }).limit(800),
+  ]);
+  const map = (x, col) => ({ ...x, storeId: x.store_id, ts: x.created_at, by: x.user_id, price: x.price == null ? undefined : +x.price, orig: x.orig == null ? undefined : +x.orig, _id: x.id, _col: col });
+  if (!r.error) RAW_REPORTS = (r.data || []).map(x => map(x, "reports"));
+  if (!s.error) RAW_SIGNALS = (s.data || []).map(x => map(x, "signals"));
+  const ids = [...new Set([...RAW_REPORTS, ...RAW_SIGNALS].map(x => x.by))].filter(id => !PROFILES.has(id));
+  if (ids.length) {
+    const { data } = await SB.from("profiles").select("user_id,display_name").in("user_id", ids.slice(0, 300));
+    (data || []).forEach(p => PROFILES.set(p.user_id, p.display_name || ""));
+  }
+  if (ME) {
+    const { data } = await SB.from("flags").select("id,user_id,target_table,target_id");
+    FLAGS = (data || []).map(f => ({ col: f.target_table, id: f.target_id, by: f.user_id, _id: f.id }));
+  } else FLAGS = [];
+  applyFlags();
+}
+let refreshTimer = null;
+function refreshSoon() { clearTimeout(refreshTimer); refreshTimer = setTimeout(() => loadFinds().catch(() => {}), 600); }
+
+// people's names for the leaderboard
+USERAPI = { async profiles(ids) { const o = {}; ids.forEach(id => o[id] = { name: PROFILES.get(id) || "", avatarUrl: "" }); return o; } };
+
+// ---- sign-in ----
+async function onSession(session) {
+  ME = session && session.user ? session.user.id : null;
+  db = ME ? makeDb() : null;
+  IS_OWNER = false; watchDoc = null;
+  if (ME) {
+    const { data: adm } = await SB.rpc("is_admin"); IS_OWNER = !!adm;
+    watchDoc = { async set(d) { await SB.from("watch").upsert({ user_id: ME, skus: d.skus, seen: d.seen, updated_at: new Date().toISOString() }); } };
+    const { data: w } = await SB.from("watch").select("skus,seen").eq("user_id", ME).maybeSingle();
+    if (w && Array.isArray(w.skus)) { WATCH = { skus: [...new Set([...w.skus, ...WATCH.skus])].filter(s => /^\d{6,10}$/.test(s)), seen: { ...(w.seen || {}), ...WATCH.seen } }; store_.set("watch", WATCH); }
+    else if (WATCH.skus.length) saveWatch();
+    const { data: p } = await SB.from("profiles").select("display_name").eq("user_id", ME).maybeSingle();
+    if (p && p.display_name) PROFILES.set(ME, p.display_name); else openNameSheet();
+  }
+  showAuth(); await loadFinds().catch(() => {}); render();
+}
+function showAuth() {
+  const b = $("authBtn"); if (!b) return;
+  b.hidden = !SB;
+  b.textContent = ME ? `👤 ${PROFILES.get(ME) || "Account"}` : "Sign in";
+}
+function signInBlurb(text) {
+  const p = el("p", "line"); p.append(text + " ");
+  const b = el("button", "btn primary", SB ? "Sign in" : "Sign-in not set up yet"); b.type = "button"; b.disabled = !SB;
+  b.onclick = () => { document.querySelectorAll(".sheet-bg.open").forEach(x => x.classList.remove("open")); openAuth(); };
+  p.append(b); return p;
+}
+function openAuth() {
+  const B = $("authBody"); B.replaceChildren();
+  if (ME) {
+    B.append(el("h2", null, "Your account"));
+    const nm = el("p", "line", `Leaderboard name: ${PROFILES.get(ME) || "not set"}`); B.append(nm);
+    const ch = el("button", "btn", "Change name"); ch.onclick = () => { closeAuth(); openNameSheet(); };
+    const so = el("button", "btn", "Sign out"); so.onclick = async () => { await SB.auth.signOut(); closeAuth(); };
+    const a = el("div", "dactions"); a.append(ch, so); B.append(a);
+  } else {
+    B.append(el("h2", null, "Sign in to Penny Radar"));
+    B.append(el("p", "sub", "You can look around without signing in. Sign in to add finds and deals, flag bad reports, save your watch list on every device, and get on the leaderboard."));
+    const f = el("form", "skurow"); const i = el("input"); i.type = "email"; i.required = true; i.placeholder = "you@example.com"; i.autocomplete = "email";
+    const go = el("button", null, "Email me a link"); go.type = "submit"; f.append(i, go); B.append(f);
+    const msg = el("p", "line"); B.append(msg);
+    B.append(el("p", "legend", "We'll email you a sign-in link. No password needed. Open the link on this same phone or computer."));
+    f.addEventListener("submit", async e => {
+      e.preventDefault(); go.disabled = true; msg.className = "line"; msg.textContent = "Sending…";
+      const { error } = await SB.auth.signInWithOtp({ email: i.value.trim(), options: { emailRedirectTo: location.origin + location.pathname } });
+      go.disabled = false;
+      if (error) { msg.className = "err"; msg.textContent = /rate|limit/i.test(error.message) ? "Too many sign-in emails right now. Try again in a few minutes." : "Couldn't send the email. Check the address and try again."; }
+      else { msg.className = "ok"; msg.textContent = "Check your email and tap the link to finish signing in."; }
+    });
+  }
+  $("authBg").classList.add("open");
+}
+function closeAuth() { $("authBg").classList.remove("open"); }
+function openNameSheet() {
+  const B = $("authBody"); B.replaceChildren();
+  B.append(el("h2", null, "Pick a name"));
+  B.append(el("p", "sub", "This shows on the leaderboard and next to nothing else. Don't use your full real name if you'd rather stay private."));
+  const f = el("form", "skurow"); const i = el("input"); i.maxLength = 30; i.minLength = 2; i.required = true; i.placeholder = "e.g. PennyPro401"; i.value = PROFILES.get(ME) || "";
+  const go = el("button", null, "Save"); go.type = "submit"; f.append(i, go); B.append(f);
+  const msg = el("p", "line"); B.append(msg);
+  f.addEventListener("submit", async e => {
+    e.preventDefault(); const name = i.value.trim().slice(0, 30); if (name.length < 2) return;
+    go.disabled = true;
+    const { error } = await SB.from("profiles").upsert({ user_id: ME, display_name: name });
+    go.disabled = false;
+    if (error) { msg.className = "err"; msg.textContent = "Couldn't save that name. Try another."; return; }
+    PROFILES.set(ME, name); showAuth(); renderLeaders(); closeAuth();
+  });
+  $("authBg").classList.add("open");
+}
+
+/* ---------- Reading a price tag on the phone (free, no server) ---------- */
+let tesseractReady = null;
+function loadTesseract() {
+  if (!tesseractReady) tesseractReady = new Promise((res, rej) => {
+    const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+    s.onload = () => res(window.Tesseract); s.onerror = () => { tesseractReady = null; rej(new Error("load")); }; document.head.append(s);
+  });
+  return tesseractReady;
+}
+// Pull the SKU and prices out of the text the reader found
+function parseTagText(text) {
+  const t = String(text || "").replace(/[Oo](?=\d)|(?<=\d)[Oo]/g, "0").replace(/[|Il](?=\d{2})/g, "1");
+  let sku = null;
+  const skuNear = t.match(/S\s*K\s*U[^0-9]{0,15}((?:\d[\s-]?){6,10})/i);
+  if (skuNear) sku = skuNear[1].replace(/\D/g, "");
+  if (!sku || (sku.length !== 6 && sku.length !== 10)) {
+    const ten = t.match(/\b(\d{4})[\s-](\d{3})[\s-](\d{3})\b/); if (ten) sku = ten.slice(1).join("");
+  }
+  if (sku && sku.length !== 6 && sku.length !== 10) sku = null;
+  // prices like "$12.03"; the reader sometimes adds spaces ("$ 1 2. 98"), so allow them between digits
+  const prices = [...t.matchAll(/\$\s?((?:\d[\s,]?){1,6}?)\s?[.,]\s?(\d)\s?(\d)(?!\d)/g)]
+    .map(m => parseFloat(m[1].replace(/[\s,]/g, "") + "." + m[2] + m[3])).filter(n => n > 0 && n < 50000);
+  const price = prices.length ? Math.min(...prices) : null;
+  const orig = prices.length > 1 ? Math.max(...prices) : null;
+  return { sku, price, orig: orig && price != null && orig > price ? orig : null };
+}
+async function readTag(blob) {
+  const T = await loadTesseract();
+  const { data } = await T.recognize(blob, "eng");
+  return parseTagText(data && data.text);
+}
+
+/* ---------- Start ---------- */
+if (isTouchDevice) { sample = true; $("photoBox").style.display = ""; $("openCheck").textContent = "📸 Take a picture"; }
+$("authBtn").onclick = openAuth;
+$("closeAuth").onclick = closeAuth;
+$("authBg").addEventListener("click", e => { if (e.target === $("authBg")) closeAuth(); });
+showAuth();
+if (SB) {
+  loadList().catch(() => {});
+  SB.auth.getSession().then(({ data }) => onSession(data.session));
+  SB.auth.onAuthStateChange((evt, session) => { if (evt === "SIGNED_IN" || evt === "SIGNED_OUT") onSession(session); });
+  try {
+    SB.channel("finds")
+      .on("postgres_changes", { event: "*", schema: "public", table: "reports" }, refreshSoon)
+      .on("postgres_changes", { event: "*", schema: "public", table: "signals" }, refreshSoon)
+      .subscribe();
+  } catch {}
+  setInterval(() => loadList().catch(() => {}), 10 * 60 * 1000);
+  setInterval(() => loadFinds().catch(() => {}), 3 * 60 * 1000);
+}
+
+</script>
+</body>
+</html>

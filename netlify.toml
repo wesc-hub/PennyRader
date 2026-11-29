@@ -1,0 +1,12 @@
+# Netlify settings: the website lives in the "site" folder.
+[build]
+  publish = "site"
+
+[[headers]]
+  for = "/*.json"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+[[headers]]
+  for = "/thumbs/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
